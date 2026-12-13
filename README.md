@@ -142,7 +142,7 @@ For changes that touch both code and documentation, the primary agent launches `
 - Free tiers still have quotas, rate limits, and availability changes. The failed `gemini-4-neon` session is a reminder that a model name in a session is not a guarantee it will work next time.
 - The local OpenCode session database records under $1 of logged usage across this setup. That is metadata, not a bill.
 - The planned local RAG layer deliberately avoids paid embedding and vector-database APIs.
-- OpenRouter now includes 8 free text models: Flint 1.1, Muse Ember 1.1, Nemotron 3 Ultra, Nemotron 3.5 Lightning, Gemma 4 26B A4B, Gemma 4 31B, and LFM3-1.7B.
+- OpenRouter now includes 8 free text models: Flint 1.1, Muse Ember 1.1, Nemotron 3 Ultra, Nemotron 3.5 Lightning, Gemma 4 26B A4B, Gemma 4 31B, and LFM3-1.7B, with provider policies configured.
 
 ## Security notes
 
