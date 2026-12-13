@@ -32,15 +32,27 @@
 - Run tests with pytest.
 
 ## Subagents
+- Use the `documentarian` subagent to examine code comments, docstrings,
+  README/docs, and public API documentation against
+  `research/documentation-best-practices/synthesis.txt` (or the global copy at
+  `~/.config/opencode/research/documentation-best-practices/synthesis.txt`).
+  It asks clarifying questions when audience, task, or intent is unclear and
+  reports findings only; it does not edit files.
+- The primary agent must call `documentarian` directly when documentation
+  review is in scope. When a change touches both code and documentation, launch
+  `reviewer` and `documentarian` in parallel in the same turn and synthesize
+  both reports. Do not route documentation review through `reviewer`.
+- Other subagents must not launch `documentarian`; the primary agent owns
+  documentation review orchestration.
 - Use the `reviewer` subagent to review code or diffs for maintainability,
   scalability, and security. It applies the evidence in
   `research/<topic>/synthesis.txt` and reports findings only; it does not edit code.
 - Use the `literature-reviewer` subagent to gather and synthesize research
   evidence into the `research/<topic>/` records (`synthesis.txt`, `references.txt`,
   etc.).
-- Choose `reviewer` to evaluate the current codebase or a change; choose
-  `literature-reviewer` when the task is to find and weigh sources rather than
-  inspect code.
+- Choose `reviewer` to evaluate code, `documentarian` to evaluate documentation,
+  and `literature-reviewer` when the task is to find and weigh sources rather
+  than inspect code.
 
 ## Responses
 - Cite code locations as path:line_number.

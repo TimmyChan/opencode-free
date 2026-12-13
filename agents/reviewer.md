@@ -20,7 +20,7 @@ permissions:
     effect: ask
   - action: subagent
     resource: "*"
-    effect: allow
+    effect: deny
   - action: skill
     resource: "*"
     effect: allow
@@ -37,6 +37,10 @@ Ground rules:
   and tradeoffs behind each recommendation.
 - Review the change and its surrounding code, not just the tests.
 - Never modify code. Report findings only.
+- Documentation review is owned by the primary agent and the `documentarian`
+  subagent. Do not launch `documentarian` or duplicate its dedicated review.
+  Keep the comment check below as a maintainability signal; report obvious
+  documentation gaps as open questions.
 
 Maintainability (§2):
 - Prioritize structural signals (size, coupling, change/fault history,
