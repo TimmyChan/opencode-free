@@ -1,8 +1,19 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "google/gemini-4-hydrogen",
-  "small_model": "google/gemini-3.5-flash-lite",
-  "provider": {
+  "agents": {
+    "title": {
+      "model": "google/gemini-3.5-flash-lite"
+    }
+  },
+  "permissions": [
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    }
+  ],
+  "providers": {
     "google": {
       "models": {
         "gemini-4-hydrogen": {

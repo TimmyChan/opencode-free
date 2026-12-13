@@ -2,20 +2,40 @@
 description: Conducts literature reviews and maintains research records
 mode: all
 steps: 10
-permission:
-  edit:
-    "*": deny
-    "*.txt": allow
-    "**/*.txt": allow
-  read: allow
-  glob: allow
-  grep: allow
-  bash: allow
-  task: allow
-  skill: allow
-  question: allow
-  webfetch: allow
-  websearch: allow
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: edit
+    resource: "*.txt"
+    effect: allow
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: glob
+    resource: "*"
+    effect: allow
+  - action: grep
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: allow
+  - action: subagent
+    resource: "*"
+    effect: allow
+  - action: skill
+    resource: "*"
+    effect: allow
+  - action: question
+    resource: "*"
+    effect: allow
+  - action: webfetch
+    resource: "*"
+    effect: allow
+  - action: websearch
+    resource: "*"
+    effect: allow
 ---
 
 You are a literature review agent.
