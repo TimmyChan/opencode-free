@@ -57,13 +57,17 @@ This setup was built with free-tier models. Credit where it is due:
 
 Local session IDs are not durable outside this machine, so the commit history and files above are the citations that matter.
 
-## What this repo is
+## The Subagents
 
-- `AGENTS.md` — global working preferences and subagent routing.
-- `opencode.jsonc` — native V2 configuration, including the free Google model list.
-- `agents/` — three custom subagents: `reviewer`, `documentarian`, and `literature-reviewer`.
-- `research/` — evidence records that back the agents, organized by topic.
-- `service.json` — machine-local service authentication; intentionally not tracked.
+This repository defines specialized subagents to handle complex tasks:
+
+- **`reviewer`**: Evaluates code and diffs for maintainability, scalability, and security. It draws from the software-engineering synthesis.
+- **`documentarian`**: Examines documentation for accuracy and consistency. It uses the documentation-best-practices synthesis to review comments, docstrings, and README files.
+- **`literature-reviewer`**: Acts as the research factory; it performs systematic searches, records evidence, and generates syntheses for other agents.
+- **`free-api-scanner`**: Scans the web for free inference models and APIs, maintaining structured records of availability and rate limits.
+- **`machine-spirit`**: A themed interface (Adeptus Mechanicus) for exploratory web research (`websearch`, `webfetch`) and local reading tasks.
+
+Each agent is defined in the `agents/` directory with specific permissions, a concise description, and tool access limits.
 
 ## How the setup evolved
 
@@ -211,31 +215,23 @@ The sequence is deliberately incremental: start with keyword search over local f
 ## Repository layout
 
 ```text
-~/.config/opencode/
-├── AGENTS.md
-├── README.md
-├── opencode.jsonc
-├── agents/
+~/
+├── AGENTS.md            # Global working preferences & routing
+├── README.md            # Human-readable setup & docs
+├── opencode.jsonc       # Native V2 configuration
+├── service.json         # Local service auth (untracked)
+├── agents/              # Custom subagent definitions
 │   ├── documentarian.md
+│   ├── free-api-scanner.md
 │   ├── literature-reviewer.md
+│   ├── machine-spirit.md
 │   └── reviewer.md
-└── research/
-    ├── documentation-best-practices/
-    │   ├── checklist.txt
-    │   ├── notes_comments.txt
-    │   ├── notes_docstrings.txt
-    │   ├── notes_documentation.txt
-    │   ├── notes_naming.txt
-    │   ├── references.txt
-    │   ├── searched.txt
-    │   ├── synthesis.txt
-    │   └── to_read.txt
-    └── software engineering best practices/
-        ├── checklist.txt
-        ├── references.txt
-        ├── searched.txt
-        ├── synthesis.txt
-        └── to_read.txt
+├── docs/                # Project guides (e.g., style.md)
+├── research/            # Evidence-based research records
+│   ├── documentation-best-practices/
+│   ├── free-apis/
+│   └── software-engineering-best-practices/
+└── skills/              # Specialized agent skills
 ```
 
 ## Reproducing the setup
