@@ -90,6 +90,7 @@ Ask the user when the answer is not discoverable:
 - Who is the audience, and what task are they trying to complete?
 - Is the API public or private? What compatibility guarantees apply?
 - Which docstring style and documentation tooling does the project use?
+- The project follows Google‑style docstrings; see `docs/style.md` for the full guide.
 - Is the documentation generated, handwritten, or both? What is the source of
   truth?
 - What behavior is intended where code and docs disagree?

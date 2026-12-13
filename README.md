@@ -8,6 +8,31 @@ I remember being a broke graduate student, so I'll make sure my setup is as clos
 
 This repository is my global [OpenCode](https://opencode.ai/docs/) configuration: the instructions, agents, and research records I use every day. I keep it versioned so the setup is reproducible and the reasoning behind each agent is inspectable.
 
+## Quick Start
+
+1. Install OpenCode (if not already):
+   ```bash
+   curl -fsSL https://opencode.ai/install.sh | bash
+   ```
+2. Authenticate any required providers (e.g., Cloudflare) with the interactive helper:
+   ```bash
+   opencode connect
+   ```
+3. Load this configuration:
+   ```bash
+   opencode init
+   ```
+4. Verify the setup:
+   ```bash
+   opencode status
+   ```
+5. Start a session and try a free model:
+   ```bash
+   opencode chat gemma-4b
+   ```
+
+The commands above use the free‑tier models listed in `opencode.jsonc`. Adjust the model name as desired.
+
 > `README.md` is for humans. OpenCode loads `AGENTS.md`, not this file. Keeping this README here does not change agent behavior.
 
 ## Model citations
@@ -25,9 +50,10 @@ This setup was built with free-tier models. Credit where it is due:
 | --- | --- | --- |
 | **Google Gemini** | [AI Studio Docs](https://aistudio.google.com/docs/) | [AI Studio Rate Limits](https://aistudio.google.com/docs/rate-limits) (Per-project) |
 | **Groq** | [GroqDocs](https://console.groq.com/docs/) | [Groq Rate Limits](https://console.groq.com/docs/rate-limits) (Per-organization) |
+| **Cloudflare Workers AI / AI Gateway** | [Cloudflare AI Docs](https://developers.cloudflare.com/workers-ai/) | [Cloudflare Rate Limits](https://developers.cloudflare.com/workers-ai/platform/pricing-and-limits/) |
 
 *Note: Free-tier rate limits are subject to change and are evaluated at the project or organization level. The exact limits for your specific account are always available in the respective provider's console settings. Validated as of December 13, 2026.*
-| **ChatGPT (free tier)** | General advising that is not agentic coding, outside OpenCode; no local transcript | — |
+| **ChatGPT (free tier)** | General advising that is not agentic coding, outside OpenCode; no local transcript | [OpenAI free tier docs](https://openai.com/pricing) |
 
 Local session IDs are not durable outside this machine, so the commit history and files above are the citations that matter.
 
@@ -43,12 +69,12 @@ Local session IDs are not durable outside this machine, so the commit history an
 
 | Commit | Change |
 | --- | --- |
-| `376501c` | `feat: initial setup with hydrogen` — global `AGENTS.md` and first `opencode.jsonc` |
-| `f10d305` | `feat: first subagents, using deepseek/gemini` — `reviewer`, `literature-reviewer`, first research synthesis |
-| `891d14f` | `fix: research will go into subfolders by topic` — research records split per topic |
-| `dc3c6fb` | `feat: literature review for documentarian` — documentation evidence review and records |
-| `a0d722e` | `chore(config): migrate settings to native V2 format` — config and agent frontmatter migration |
-| `7d03167` | `feat(agents): add documentarian subagent` — documentation-review agent and orchestration rules |
+| [376501c](https://github.com/TimmyChan/opencode-free/commit/376501c) | `feat: initial setup with hydrogen` — global `AGENTS.md` and first `opencode.jsonc` |
+| [f10d305](https://github.com/TimmyChan/opencode-free/commit/f10d305) | `feat: first subagents, using deepseek/gemini` — `reviewer`, `literature-reviewer`, first research synthesis |
+| [891d14f](https://github.com/TimmyChan/opencode-free/commit/891d14f) | `fix: research will go into subfolders by topic` — research records split per topic |
+| [dc3c6fb](https://github.com/TimmyChan/opencode-free/commit/dc3c6fb) | `feat: literature review for documentarian` — documentation evidence review and records |
+| [a0d722e](https://github.com/TimmyChan/opencode-free/commit/a0d722e) | `chore(config): migrate settings to native V2 format` — config and agent frontmatter migration |
+| [7d03167](https://github.com/TimmyChan/opencode-free/commit/7d03167) | `feat(agents): add documentarian subagent` — documentation-review agent and orchestration rules |
 
 ### 1. Start with instructions
 
@@ -139,6 +165,13 @@ For changes that touch both code and documentation, the primary agent launches `
 ## Free-tier notes
 
 - The free model list is maintained in `opencode.jsonc` (including Gemini, Gemma, and OpenRouter variants). Refer to that file as the single source of truth rather than relying on a static enumeration.
+- **Adding Cloudflare API Keys / Gateways**:
+  - The easiest way to add and manage authentication in OpenCode is using the interactive command:
+    ```bash
+    opencode connect
+    ```
+    or specific provider flows such as `opencode auth cloudflare-ai-gateway`.
+  - Alternatively, configure via environment variables (e.g., `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_GATEWAY_ID`, and `CF_AIG_TOKEN` for Cloudflare AI Gateway, or `CLOUDFLARE_API_KEY` for Workers AI) or custom provider settings in `opencode.jsonc`.
 - Free tiers still have quotas, rate limits, and availability changes. The failed `gemini-4-neon` session is a reminder that a model name in a session is not a guarantee it will work next time.
 - The local OpenCode session database records under $1 of logged usage across this setup. That is metadata, not a bill.
 - The planned local RAG layer deliberately avoids paid embedding and vector-database APIs.

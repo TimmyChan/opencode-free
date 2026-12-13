@@ -42,8 +42,8 @@
   review is in scope. When a change touches both code and documentation, launch
   `reviewer` and `documentarian` in parallel in the same turn and synthesize
   both reports. Do not route documentation review through `reviewer`.
-- Other subagents must not launch `documentarian`; the primary agent owns
-  documentation review orchestration.
+- Other subagents must not launch `documentarian`; the primary agent owns documentation review orchestration.
+- The `documentarian` subagent explicitly denies `subagent` permission (see its agent file) to enforce this contract; only the primary agent may launch it.
 - Use the `reviewer` subagent to review code or diffs for maintainability,
   scalability, and security. It applies the evidence in
   `research/<topic>/synthesis.txt` and reports findings only; it does not edit code.
