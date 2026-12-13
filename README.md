@@ -17,6 +17,7 @@ This setup was built with free-tier models. Credit where it is due:
 | Model | Contribution | Durable evidence |
 | --- | --- | --- |
 | **Google Gemini 4 Hydrogen (free)** | Early configuration experiments, Git/SSH setup, literature-review methodology | `376501c`, `opencode.jsonc`, local sessions "Git SSH key authentication setup" and "Literature review methodology analysis" |
+| **OpenRouter Free Models** | Added 7 new free models (Nemotron 3.5 Lightning, Gemma 4 variants, LFM3-1.7B) | `opencode.jsonc` |
 | **DeepSeek V4.1 Flash Free** (OpenCode) | `AGENTS.md`, reviewer, software-engineering research, V2 migration, documentarian, this README | `f10d305`, `dc3c6fb`, `a0d722e`, `7d03167` |
 ## API documentation and limits
 
@@ -137,10 +138,11 @@ For changes that touch both code and documentation, the primary agent launches `
 
 ## Free-tier notes
 
-- The free model list is maintained in `opencode.jsonc` (including Gemini and Gemma variants). Refer to that file as the single source of truth rather than relying on a static enumeration.
+- The free model list is maintained in `opencode.jsonc` (including Gemini, Gemma, and OpenRouter variants). Refer to that file as the single source of truth rather than relying on a static enumeration.
 - Free tiers still have quotas, rate limits, and availability changes. The failed `gemini-4-neon` session is a reminder that a model name in a session is not a guarantee it will work next time.
 - The local OpenCode session database records under $1 of logged usage across this setup. That is metadata, not a bill.
 - The planned local RAG layer deliberately avoids paid embedding and vector-database APIs.
+- OpenRouter now includes 8 free text models: Flint 1.1, Muse Ember 1.1, Nemotron 3 Ultra, Nemotron 3.5 Lightning, Gemma 4 26B A4B, Gemma 4 31B, and LFM3-1.7B.
 
 ## Security notes
 

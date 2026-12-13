@@ -1,11 +1,17 @@
+
 {
   "$schema": "https://opencode.ai/config.json",
+
+  // Default model
   "model": "google/gemini-4-hydrogen",
+
   "agents": {
     "title": {
-      "model": "google/gemini-3.5-flash-lite"
+      "model": "google/gemini-3.1-flash-lite"
     }
   },
+
+  // Original permissions preserved
   "permissions": [
     {
       "action": "external_directory",
@@ -13,6 +19,7 @@
       "effect": "ask"
     }
   ],
+
   "providers": {
     "google": {
       "models": {
@@ -25,26 +32,146 @@
         "gemini-3.6-flash": {
           "name": "Gemini 3.6 Flash (Free)"
         },
+        "gemini-3.5-flash-lite": {
+          "name": "Gemini 3.5 Flash Lite (Free)"
+        },
+        "gemini-3.1-flash-lite": {
+          "name": "Gemini 3.1 Flash Lite (Free)"
+        },
         "gemini-3-flash-preview": {
           "name": "Gemini 3 Flash Preview (Free)"
         },
-        "gemini-3.5-flash-lite": {
-          "name": "Gemini 3.5 Flash-Lite (Free)"
-        },
-        "gemini-3.1-flash-lite": {
-          "name": "Gemini 3.1 Flash-Lite (Free)"
-        },
-        "gemma-4": {
-          "name": "Gemma 4 (Free)"
+        "gemini-2.5-flash-lite": {
+          "name": "Gemini 2.5 Flash Lite (Free)"
         }
       }
-    }
+    },
+
+    "groq": {
+      "models": {
+        "openai/gpt-oss-120b": {
+          "name": "GPT OSS 120B (Free)"
+        },
+        "openai/gpt-oss-20b": {
+          "name": "GPT OSS 20B (Free)"
+        },
+        "openai/gpt-oss-safeguard-20b": {
+          "name": "GPT OSS Safeguard 20B (Free)"
+        },
+        "qwen/qwen3.8-27b": {
+          "name": "Qwen 3.8 27B (Free)"
+        }
+      }
+    },
+
+    "openrouter": {
+      "models": {
+        "flint-v1.1-free": {
+          "name": "Flint 1.1 (Free)",
+          "modelID": "recursive/flint-v1.1:free",
+          "limit": {
+            "context": 262144
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+
+        "muse-ember-1.1-free": {
+          "name": "Muse Ember 1.1 (Free)",
+          "modelID": "meta/muse-ember-1.1:free",
+          "limit": {
+            "context": 1048576,
+            "output": 524288
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+
+        "nemotron-3-ultra-free": {
+          "name": "Nemotron 3 Ultra (Free)",
+          "modelID": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+
+        "nemotron-3.5-lightning-free": {
+          "name": "Nemotron 3.5 Lightning (Free)",
+          "modelID": "nvidia/nemotron-3.5-lightning:free",
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+
+        "gemma-4-26b-a4b-free": {
+          "name": "Gemma 4 26B A4B (Free)",
+          "modelID": "google/gemma-4-26b-a4b-it:free",
+          "limit": {
+            "context": 262144
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+
+        "gemma-4-31b-free": {
+          "name": "Gemma 4 31B (Free)",
+          "modelID": "google/gemma-4-31b-it:free",
+          "limit": {
+            "context": 262144
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+
+        "lfm3-1.7b-free": {
+          "name": "LFM3-1.7B (Free)",
+          "modelID": "liquid/lfm-3-1.7b:free",
+          "limit": {
+            "context": 262144
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        }
+      }
   },
+
+  // Original compaction settings preserved
   "compaction": {
     "auto": true,
-    "keep": { "tokens": 8000 },
+    "keep": {
+      "tokens": 8000
+    },
     "buffer": 20000
   },
+
+  // Original tool output settings preserved
   "tool_output": {
     "max_lines": 1000,
     "max_bytes": 32768
