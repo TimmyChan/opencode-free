@@ -1,0 +1,206 @@
+[![Works with OpenCode](https://opencode.ai/brand/badges/opencode-works-with-a-light-20.svg)](https://opencode.ai)
+[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=flat&logo=google%20gemini&logoColor=white)](https://aistudio.google.com/)
+[![DeepSeek](https://img.shields.io/badge/DeepSeek-%235786FE.svg?style=flat&logo=deepseek&logoColor=white)](https://deepseek.com/)
+
+# opencode-free
+
+I remember being a broke graduate student, so I'll make sure my setup is as close to free as possible.
+
+This repository is my global [OpenCode](https://opencode.ai/docs/) configuration: the instructions, agents, and research records I use every day. I keep it versioned so the setup is reproducible and the reasoning behind each agent is inspectable.
+
+> `README.md` is for humans. OpenCode loads `AGENTS.md`, not this file. Keeping this README here does not change agent behavior.
+
+## Model citations
+
+This setup was built with free-tier models. Credit where it is due:
+
+| Model | Contribution | Durable evidence |
+| --- | --- | --- |
+| **Google Gemini 4 Hydrogen (free)** | Early configuration experiments, Git/SSH setup, literature-review methodology | `376501c`, `opencode.jsonc`, local sessions "Git SSH key authentication setup" and "Literature review methodology analysis" |
+| **DeepSeek V4.1 Flash Free** (OpenCode) | `AGENTS.md`, reviewer, software-engineering research, V2 migration, documentarian, this README | `f10d305`, `dc3c6fb`, `a0d722e`, `7d03167` |
+| **ChatGPT (free tier)** | General advising that is not agentic coding, outside OpenCode; no local transcript | — |
+
+Local session IDs are not durable outside this machine, so the commit history and files above are the citations that matter.
+
+## What this repo is
+
+- `AGENTS.md` — global working preferences and subagent routing.
+- `opencode.jsonc` — native V2 configuration, including the free Google model list.
+- `agents/` — three custom subagents: `reviewer`, `documentarian`, and `literature-reviewer`.
+- `research/` — evidence records that back the agents, organized by topic.
+- `service.json` — machine-local service authentication; intentionally not tracked.
+
+## How the setup evolved
+
+| Commit | Change |
+| --- | --- |
+| `376501c` | `feat: initial setup with hydrogen` — global `AGENTS.md` and first `opencode.jsonc` |
+| `f10d305` | `feat: first subagents, using deepseek/gemini` — `reviewer`, `literature-reviewer`, first research synthesis |
+| `891d14f` | `fix: research will go into subfolders by topic` — research records split per topic |
+| `dc3c6fb` | `feat: literature review for documentarian` — documentation evidence review and records |
+| `a0d722e` | `chore(config): migrate settings to native V2 format` — config and agent frontmatter migration |
+| `7d03167` | `feat(agents): add documentarian subagent` — documentation-review agent and orchestration rules |
+
+### 1. Start with instructions
+
+The first useful piece was `AGENTS.md`, not a plugin or a model setting. It encodes the working style that has held up:
+
+- plan before non-trivial state changes;
+- ask when requirements are ambiguous;
+- verify before claiming done;
+- follow the repository's existing conventions;
+- never commit secrets or bypass hooks;
+- cite code locations as `path:line_number`.
+
+The first session also exposed a useful failure: the agent searched broadly through personal folders before asking what the setup was for. The fix was not a technical one. The instructions now emphasize scope, asking, and reading the surrounding project instead of guessing.
+
+### 2. Keep the model layer free
+
+`opencode.jsonc` configures a set of Google models labeled free, with Gemini 4 Hydrogen as the default and Gemini 3.5 Flash-Lite as the cheap title model. The file also limits tool output and controls context compaction so long sessions stay manageable.
+
+"Free" is a quota, not a guarantee. Model availability changes, rate limits exist, and the free tier still needs a provider key. The point is to keep the marginal cost near zero, not to pretend the resources are unlimited.
+
+### 3. Fix Git authentication
+
+The repository originally used an HTTPS remote with a username and password. GitHub rejects account passwords for Git operations, so the session validated the existing RSA key, switched `origin` to SSH, added a global `insteadOf` rule for GitHub HTTPS URLs, pushed `main`, and set the upstream branch. The old HTTPS workflow was replaced without generating a new key.
+
+### 4. Research before writing agents
+
+Two literature reviews supply the evidence behind the agents:
+
+| Review | Scope | Record |
+| --- | --- | --- |
+| Software engineering best practices | Maintainability, scalability, security, delivery practices | 20 search batches, ~70 sources, 470-line synthesis, graded practice set |
+| Documentation best practices | Identifier names, comments, docstrings, broader documentation strategy | 10+ searches, 36 sources, 309-line synthesis, four thematic notes files |
+
+Both reviews use the same record structure: `checklist.txt`, `searched.txt`, `to_read.txt`, `synthesis.txt`, and `references.txt`. Both include integrity checks so every cited source appears in the bibliography and inaccessible sources are not presented as read.
+
+These are rapid literature reviews, not systematic reviews or meta-analyses. Many sources are abstract- or excerpt-level, and the evidence skews toward Java, open-source projects, students, and short tasks. The syntheses say so explicitly.
+
+### 5. Build the reviewer from evidence
+
+The `reviewer` subagent was created from the software-engineering synthesis. It reviews for maintainability, scalability, and security, separates evidence from interpretation and uncertainty, and cites synthesis sections rather than asserting generic "best practices."
+
+The same pass found and fixed invalid YAML in `literature-reviewer.md`. That is a recurring lesson in this repo: configuration errors are cheap to catch with the parser and expensive to discover in a live session.
+
+### 6. Migrate to native V2
+
+The V2 migration was deliberately minimal:
+
+- `small_model` became `agents.title.model`;
+- `provider` became `providers`;
+- `permission` maps became ordered `permissions` arrays;
+- `bash` became `shell`;
+- `task` became `subagent`;
+- the obsolete `list` action was dropped;
+- `external_directory: ask` was preserved from V1 behavior;
+- todos remained disabled at the V2 default.
+
+The migration was verified by reloading and checking the server log for config and agent warnings.
+
+### 7. Turn research into the documentarian
+
+The `documentarian` subagent is the clearest example of research becoming tooling. Its prompt is grounded in `research/documentation-best-practices/synthesis.txt`:
+
+- comments should explain why, contracts, invariants, side effects, and warnings;
+- docstrings should let a caller use a public API without reading the body;
+- documentation should match audience and task;
+- generated or LLM-assisted documentation needs accuracy review;
+- stale or contradictory documentation is a defect.
+
+The agent is read-only. It can ask clarifying questions when the repository cannot answer them, and it can run documentation tooling only with approval. It cannot edit files or launch other subagents.
+
+## The literature-reviewer to documentarian pipeline
+
+The `literature-reviewer` is the factory; the `documentarian` is the product.
+
+1. The literature-reviewer follows a fixed workflow: **Plan → Search → Record → Read → Synthesize.**
+2. It creates a topic folder under `research/<topic>/`, writes a checklist before searching, logs every query, triages sources by access status, and cites only what it actually inspected.
+3. The resulting synthesis separates evidence, interpretation, and uncertainty and ends with an integrated practice checklist.
+4. The documentarian prompt encodes that checklist as review rules, with section references back to the synthesis.
+
+The original design had `reviewer` launching `documentarian` as a nested subagent. That was changed to **primary agent → documentarian** for three reasons:
+
+- `AGENTS.md` is an instruction file and cannot call tools; the primary agent is the actual caller.
+- Direct orchestration gives the documentarian the full user task and change intent, not the reviewer's summary.
+- Clarifying questions surface in the main session, and documentation review can run in parallel with code review.
+
+For changes that touch both code and documentation, the primary agent launches `reviewer` and `documentarian` in parallel and synthesizes both reports. The reviewer's `subagent` permission is denied, so it cannot launch the documentarian itself. No `experimental.subagent_depth` setting is needed.
+
+## Free-tier notes
+
+- The free model list is maintained in `opencode.jsonc` (including Gemini and Gemma variants). Refer to that file as the single source of truth rather than relying on a static enumeration.
+- Free tiers still have quotas, rate limits, and availability changes. The failed `gemini-4-neon` session is a reminder that a model name in a session is not a guarantee it will work next time.
+- The local OpenCode session database records under $1 of logged usage across this setup. That is metadata, not a bill.
+- The planned local RAG layer deliberately avoids paid embedding and vector-database APIs.
+
+## Security notes
+
+`service.json` belongs to the OpenCode background service. It contains the password that local clients use to authenticate to the service API. It is machine-local and must never be committed.
+
+If it leaks:
+
+```bash
+opencode service set password "$(openssl rand -base64 32)"
+opencode service start
+```
+
+Changing a service setting stops the background server and can cancel in-flight work. Changing the password also signs out web and pairing sessions. A standalone `opencode serve` process uses `OPENCODE_PASSWORD` instead.
+
+## Known rough edges
+
+- `literature-reviewer.md` has `steps: 10`. The documentation review repeatedly hit that ceiling and needed multiple resumes. Deep reviews need a larger step budget or smaller bounded passes.
+- The research is evidence-weighted but not exhaustive. Paywalls, missing subscription databases, and abstract-only sources limit coverage.
+- Free model names and availability drift. Re-check provider configuration before assuming a model still works.
+- This README is documentation, not an instruction source. Agent behavior lives in `AGENTS.md` and the files under `agents/`.
+
+## Future plans
+
+The next project is a small, free, local MCP RAG service for agent context:
+
+- **Scraper:** collect selected local docs and web pages with `httpx` and `trafilatura`, falling back to `BeautifulSoup` or Playwright only when needed.
+- **Vectorization:** embed chunks locally with a small sentence-transformer model, so no paid embedding API is required.
+- **Storage and search:** keep documents, chunks, metadata, and vectors in SQLite, with keyword search and vector search combined for retrieval.
+- **MCP interface:** expose `search_context`, `get_chunk`, and `list_sources` over a local stdio MCP server, then register it in OpenCode under `mcp.servers`.
+
+The sequence is deliberately incremental: start with keyword search over local files, add local embeddings, wrap the search in MCP, then evaluate retrieval quality and add prompt-injection hardening. This is a plan, not an implemented feature.
+
+## Repository layout
+
+```text
+~/.config/opencode/
+├── AGENTS.md
+├── README.md
+├── opencode.jsonc
+├── agents/
+│   ├── documentarian.md
+│   ├── literature-reviewer.md
+│   └── reviewer.md
+└── research/
+    ├── documentation-best-practices/
+    │   ├── checklist.txt
+    │   ├── notes_comments.txt
+    │   ├── notes_docstrings.txt
+    │   ├── notes_documentation.txt
+    │   ├── notes_naming.txt
+    │   ├── references.txt
+    │   ├── searched.txt
+    │   ├── synthesis.txt
+    │   └── to_read.txt
+    └── software engineering best practices/
+        ├── checklist.txt
+        ├── references.txt
+        ├── searched.txt
+        ├── synthesis.txt
+        └── to_read.txt
+```
+
+## Reproducing the setup
+
+1. Place this directory at `~/.config/opencode`.
+2. Make sure a Google provider key is configured for the free model list.
+3. Start OpenCode; `AGENTS.md` and the agents load from the global config directory.
+4. Keep `service.json` local and untracked.
+5. Treat the research records as evidence, not as runtime configuration.
+
+The configuration is intentionally small. Most of the value is in the instructions, the agent prompts, and the research records that justify them.
