@@ -1,0 +1,16 @@
+## Literature Review Workflow (v2)
+
+### 1. Planning
+Define research question and initial criteria.
+
+### 2. Search & Evidence Logging
+- Conduct searches.
+- Log every paper in `research/literature-review-methodology/evidence_log.json`.
+
+### 3. Critical Appraisal
+- Run `reviewer` subagent:
+    - Evaluate findings against gaps/contradictions.
+    - Check confidence scores.
+
+### 4. Synthesis
+- Final synthesis based on structured evidence.

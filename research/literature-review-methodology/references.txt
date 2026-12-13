@@ -1,0 +1,7 @@
+- ResearchGate (2026). "What are the best ways/process for doing a literature review?".
+- ResearchMethodsToolkit. "Carrying Out a Literature Review".
+- APA. "Conducting your literature review".
+- Paré, G. (2017). "Chapter 9 Methods for Literature Reviews". NCBI.
+- Bhargava, P. (2026). "Architecting Autonomous AI Systems".
+- Various (2026). Recent papers on Autonomous Agents and Epistemic Bookkeeping (e.g., Optimist Deep Research, InfiAgent).
+- Anthropic (2026). "Building Effective AI Agents: Architecture Patterns".

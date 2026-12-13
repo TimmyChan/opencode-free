@@ -47,11 +47,12 @@
 - Use the `reviewer` subagent to review code or diffs for maintainability,
   scalability, and security. It applies the evidence in
   `research/<topic>/synthesis.txt` and reports findings only; it does not edit code.
-- Use the `literature-reviewer` subagent to gather and synthesize research
-  evidence into the `research/<topic>/` records (`synthesis.txt`, `references.txt`,
-  etc.).
+- Use the `literature-reviewer` subagent to gather, structure, and synthesize research
+  evidence into the `research/<topic>/` records (`evidence_log.json`, `synthesis.txt`, `references.txt`, etc.).
+  The agent is authorized to read and update `evidence_log.json` to maintain a consistent
+  record of themes, inclusion status, and confidence levels.
 - Choose `reviewer` to evaluate code, `documentarian` to evaluate documentation,
-  and `literature-reviewer` when the task is to find and weigh sources rather
+  and `literature-reviewer` when the task is to find, log, and weigh sources rather
   than inspect code.
 
 ## Responses

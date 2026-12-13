@@ -1,0 +1,20 @@
+### Human Literature Review Best Practices
+1.  **Define Scope/Question:** Start with a clear, focused research question or objective.
+2.  **Systematic Search:** Use established databases, keywords, and inclusion/exclusion criteria.
+3.  **Critical Appraisal:** Analyze the authority, currency, coverage, and methodology of sources.
+4.  **Synthesis:** Do not just summarize; identify patterns, themes, gaps, and contradictions. Move from individual summaries to integrated analysis.
+5.  **Iteration:** Literature review is rarely linear. New findings often force a refinement of the research question or search strategy.
+6.  **Transparency:** Keep rigorous records of search terms, databases, and decisions to ensure reproducibility.
+
+### AI Agent Considerations for Literature Review
+*   **State Persistence & Context:** Long-term tasks require managing state across sessions. The agent needs "episodic" (session) and "semantic" (knowledge base) memory.
+*   **Hierarchical Orchestration:** Complex reviews benefit from a hierarchy: an "Orchestrator" sets the strategy, "Worker Agents" perform specific searches/summaries, and "Critic Agents" ensure quality/reproducibility.
+*   **Epistemic Bookkeeping:** Agents must track what they know, what they've tried, and the confidence level of their conclusions to prevent hallucinated synthesis.
+*   **Iteration Control:** A "Stop Condition" (e.g., search saturation) is needed to prevent infinite loops of exploration.
+
+### Comparison with Current Setup
+*   **Strengths:** Current setup uses a strict procedural workflow (Plan → Search → Record → Read → Synthesize) which mirrors the human rigorous approach. The use of local file-based persistent storage (checklists, logs) is excellent for transparency and state.
+*   **Weaknesses/Gaps:** 
+    *   *Implicit Memory:* The agent relies heavily on current chat context. If the session expires or moves, complex state reconstruction might be manual.
+    *   *Lack of Specialized Critics:* Currently, the primary agent is the researcher, writer, and editor. Introducing specialized subagents for critical appraisal vs. synthesis could improve depth.
+    *   *Tool-assisted Synthesis:* While manual record-keeping is robust, automated extraction of key themes/citations from papers into structured JSON or linked graphs would be more efficient for long reviews.

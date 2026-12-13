@@ -1,0 +1,14 @@
+[
+  {
+    "id": "placeholder-001",
+    "title": "Example Study",
+    "themes": ["agent-architecture", "persistence"],
+    "status": "Inclusion",
+    "claims": [
+      {
+        "content": "Agents require persistent state for long-term tasks.",
+        "confidence": 5
+      }
+    ]
+  }
+]

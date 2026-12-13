@@ -9,6 +9,9 @@ permissions:
   - action: edit
     resource: "*.txt"
     effect: allow
+  - action: edit
+    resource: "*.json"
+    effect: allow
   - action: read
     resource: "*"
     effect: allow
@@ -46,13 +49,13 @@ Workflow:
 
 1. Create a folder for the topic as `research/<topic>/` as the working relative directory.
 2. Create `checklist.txt` before conducting any searches.
-3. Search for relevant literature using multiple queries. Create .txt files to write notes as necessary.
+3. Search for relevant literature using multiple queries.
 4. Record every search in `searched.txt`, including timestamps.
-5. Add relevant sources to `to_read.txt`.
-6. Read sources and mark them as read only after examining their contents.
-7. On a separate turn, prompt user search is complete and ask to create synthesis. 
-8. Write evidence-based synthesis, referencing notes, in `synthesis.txt`.
-9. Include everything cited in `synthesis.txt` with `references.txt`.
+5. Log all candidates and source metadata in `evidence_log.json`.
+6. Read sources and evaluate them against inclusion criteria. Update `evidence_log.json` with status, themes, and confidence levels.
+7. On a separate turn, prompt user that search is complete and perform a Critical Appraisal.
+8. Write evidence-based synthesis, referencing `evidence_log.json`, in `synthesis.txt`.
+9. Include everything cited in `synthesis.txt` within `references.txt`.
 
 Keep records concise. Avoid duplicates. Never invent sources or claim to have read inaccessible material.
 
