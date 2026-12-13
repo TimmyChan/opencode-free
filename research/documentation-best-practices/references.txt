@@ -1,0 +1,139 @@
+REFERENCES
+All URLs accessed 2026-12-13. Access level for each source (full text, excerpt,
+or abstract) is recorded in to_read.txt. Sources used only at abstract level are
+not presented as full-text evidence in synthesis.txt.
+
+NAMING / IDENTIFIERS
+[N01] Herka, I. (2025). Identifier Names, Comprehension and Code Metrics:
+      Literature Review. Advances in Cognitive Psychology.
+      https://doi.org/10.5709/acp-0479-3
+[N02] Butler, S., Wermelinger, M., Yu, Y., & Sharp, H. (2010). Exploring the
+      influence of identifier names on code quality: An empirical study. In
+      2010 14th European Conference on Software Maintenance and Reengineering
+      (CSMR). IEEE. https://doi.org/10.1109/CSMR.2010.27
+[N03] Schankin, A., Berger, A., Holt, D. V., Hofmeister, J. C., Riedel, T., &
+      Beigl, M. (2018). Descriptive compound identifier names improve source
+      code comprehension. In Proceedings of the 26th Conference on Program
+      Comprehension (ICPC '18). ACM.
+      https://doi.org/10.1145/3196321.3196332
+[N04] Hofmeister, J. C., Siegmund, J., & Holt, D. V. (2018). Shorter identifier
+      names take longer to comprehend. Empirical Software Engineering, 24(1),
+      417-443. https://doi.org/10.1007/s10664-018-9621-x
+[N05] Binkley, D., Davis, M., Lawrie, D., & Morrell, C. (2019). To CamelCase or
+      under_score. In 2019 IEEE/ACM 27th International Conference on Program
+      Comprehension (ICPC). https://doi.org/10.1109/ICPC.2019.00035
+[N06] Scanniello, G., Risi, M., Tramontana, P., & Romano, S. (2017). Fixing
+      faults in C and Java source code: Abbreviated vs. full-word identifier
+      names. ACM Transactions on Software Engineering and Methodology, 26(2),
+      1-43. https://doi.org/10.1145/3104029
+[N07] Avidan, E., & Feitelson, D. G. (2017). Effects of variable names on
+      comprehension: An empirical study. In 2017 IEEE/ACM 25th International
+      Conference on Program Comprehension (ICPC).
+      https://doi.org/10.1109/ICPC.2017.27
+[N08] Beniamini, G., Gingichashvili, S., Orbach, A. K., & Feitelson, D. G.
+      (2017). Meaningful identifier names: The case of single-letter variables.
+      In 2017 IEEE/ACM 25th International Conference on Program Comprehension
+      (ICPC). https://doi.org/10.1109/ICPC.2017.18
+[N11] van Rossum, G., Warsaw, B., & Coghlan, A. (2001). PEP 8 - Style Guide for
+      Python Code. Python Software Foundation.
+      https://peps.python.org/pep-0008/
+
+COMMENTS
+[C01] Rani, P., Blasi, A., Stulova, N., Panichella, S., Gorla, A., &
+      Nierstrasz, O. (2023). A decade of code comment quality assessment: A
+      systematic literature review. Journal of Systems and Software, 195,
+      111515. https://doi.org/10.1016/j.jss.2022.111515
+[C02] Rani, P., Abukar, S., Stulova, N., Bergel, A., & Nierstrasz, O. (2021).
+      Do comments follow commenting conventions? A case study in Java and
+      Python. In 2021 IEEE 21st International Working Conference on Source Code
+      Analysis and Manipulation (SCAM).
+      https://doi.org/10.1109/SCAM52516.2021.00028
+[C03] Jabrayilzade, E., Yurtoğlu, A., & Tüzün, E. (2024). Taxonomy of inline
+      code comment smells. Empirical Software Engineering, 29(3), 58.
+      https://doi.org/10.1007/s10664-023-10425-5
+[C04] Wen, F., Nagy, C., Bavota, G., & Lanza, M. (2019). A large-scale
+      empirical study on code-comment inconsistencies. In 2019 IEEE/ACM 27th
+      International Conference on Program Comprehension (ICPC).
+      https://doi.org/10.1109/ICPC.2019.00019
+[C05] Liu, Z., Xia, X., Lo, D., Yan, M., & Li, S. (2023). Just-in-time obsolete
+      comment detection and update. IEEE Transactions on Software Engineering,
+      49(1), 1-23. https://doi.org/10.1109/TSE.2021.3138909
+[C07] Song, Q., Kong, X., Wang, L., & Li, B. (2020). An empirical investigation
+      into the effects of code comments on issue resolution. In 2020 IEEE 44th
+      Annual Computers, Software, and Applications Conference (COMPSAC).
+      https://doi.org/10.1109/COMPSAC48688.2020.0-150
+[C08] Börstler, J., & Paech, B. (2016). The role of method chains and comments
+      in software readability and comprehension - An experiment. IEEE
+      Transactions on Software Engineering, 42(9), 886-898.
+      https://doi.org/10.1109/TSE.2016.2527791
+[C09] Oxenhorn, A., Mor, A., Stern, U., & Feitelson, D. G. (2024). The paradox
+      of function header comments. arXiv:2401.07704.
+      https://arxiv.org/abs/2401.07704
+[C10] Head, A., Sadowski, C., Murphy-Hill, E., & Knight, A. (2018). When not to
+      comment: Questions and tradeoffs with API documentation for C++ projects.
+      In Proceedings of the 40th International Conference on Software
+      Engineering (ICSE '18). https://doi.org/10.1145/3180155.3180176
+
+DOCSTRINGS / API DOCUMENTATION
+[D01] Goodger, D., & van Rossum, G. (2001). PEP 257 - Docstring Conventions.
+      Python Software Foundation. https://peps.python.org/pep-0257/
+[D02] Google. (n.d.). Google Python Style Guide.
+      https://google.github.io/styleguide/pyguide.html
+[D03] Ciurumelea, A., Alexandru, C. V., Gall, H. C., & Proksch, S. (2023).
+      Completing function documentation comments using structural information.
+      Empirical Software Engineering, 28(4), 86.
+      https://doi.org/10.1007/s10664-022-10284-6
+[D05] Kruse, H.-A., Puhlfürß, T., & Maalej, W. (2024). Can developers prompt? A
+      controlled experiment for code documentation generation. In 2024 IEEE
+      International Conference on Software Maintenance and Evolution (ICSME).
+      https://doi.org/10.1109/ICSME58944.2024.00058
+[D06] Meng, M., Steinhardt, S., & Schubert, A. (2017). Application programming
+      interface documentation: What do software developers want? Journal of
+      Technical Writing and Communication, 48(3), 295-330.
+      https://doi.org/10.1177/0047281617721853
+[D07] Meng, M., Steinhardt, S. M., & Schubert, A. (2020). Optimizing API
+      documentation: Some guidelines and effects. In Proceedings of the 38th
+      ACM International Conference on Design of Communication (SIGDOC '20).
+      https://doi.org/10.1145/3380851.3416759
+[D08] Robillard, M. P., & DeLine, R. (2010). A field study of API learning
+      obstacles. Empirical Software Engineering, 16(6), 703-732.
+      https://doi.org/10.1007/s10664-010-9150-8
+[D09] Treude, C., Middleton, J., & Atapattu, T. (2020). Beyond accuracy:
+      Assessing software documentation quality. In Proceedings of the 28th ACM
+      Joint Meeting on European Software Engineering Conference and Symposium
+      on the Foundations of Software Engineering (ESEC/FSE 2020).
+      https://doi.org/10.1145/3368089.3417045
+
+BROADER DOCUMENTATION / STANDARDS
+[A01] Theunissen, T., van Heesch, U., & Avgeriou, P. (2022). A mapping study on
+      documentation in Continuous Software Development. Information and
+      Software Technology, 142, 106733.
+      https://doi.org/10.1016/j.infsof.2021.106733
+[A02] Berger, A. (2024). Implementing structured authoring practices in a
+      docs-as-code framework. In Proceedings of the 42nd ACM International
+      Conference on Design of Communication (SIGDOC '24).
+      https://doi.org/10.1145/3641237.3691677
+[A03] Procida, D. (n.d.). Diátaxis: Start here. https://diataxis.fr/start-here/
+[A07] ISO/IEC/IEEE. (2022). ISO/IEC/IEEE 26514:2022 Systems and software
+      engineering - Design and development of information for users.
+      https://www.iso.org/standard/77451.html
+[A08] ISO/IEC/IEEE. (2018). ISO/IEC/IEEE 26515:2018 Systems and software
+      engineering - Developing information for users in an agile environment.
+      https://www.iso.org/standard/70880.html
+[A09] Laplante, P. (2024). Use a pencil: On writing software documentation well
+      and the role of autodocumentation. Computer, 57(5), 102-105.
+      https://doi.org/10.1109/MC.2024.3374008
+[A10] Nassif, M., & Robillard, M. P. (2025). Non-linear software documentation
+      with interactive code examples. ACM Transactions on Software Engineering
+      and Methodology, 34(2), 1-32. https://doi.org/10.1145/3702976
+[A11] Aghajani, E., Nagy, C., Linares-Vásquez, M., Moreno, L., Bavota, G.,
+      Lanza, M., & Shepherd, D. C. (2020). Software documentation: The
+      practitioners' perspective. In Proceedings of the ACM/IEEE 42nd
+      International Conference on Software Engineering (ICSE '20).
+      https://doi.org/10.1145/3377811.3380405
+[A12] Zhi, J., Garousi-Yusifoğlu, V., Sun, B., Garousi, G., Shahnewaz, S., &
+      Ruhe, G. (2015). Cost, benefits and quality of software development
+      documentation: A systematic mapping. Journal of Systems and Software, 99,
+      175-198. https://doi.org/10.1016/j.jss.2014.09.042
+[A13] Google. (n.d.). Google developer documentation style guide.
+      https://developers.google.com/style

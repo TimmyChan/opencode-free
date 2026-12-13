@@ -1,0 +1,62 @@
+DOCSTRING / API DOCUMENTATION NOTES
+Review question: RQ3. What are established docstring/API-documentation conventions,
+and what evidence exists for their effects?
+
+EVIDENCE
+- D01 PEP 257: one-line docstrings are for obvious cases, should be imperative phrases
+  ("Return..."), and should not repeat the signature. Multi-line docstrings: summary
+  line, blank line, detailed description. Function/method docstrings should cover
+  behavior, arguments, return values, side effects, exceptions, and call restrictions.
+  Public modules, functions, classes, and methods should have docstrings.
+- D02 Google Python Style Guide: docstrings mandatory for public APIs, nontrivial
+  functions, and non-obvious logic. Describe calling syntax and semantics, not internal
+  implementation. Use Args/Returns/Raises sections; document side effects relevant to
+  callers; do not repeat the signature; omit docstrings that add no information.
+- D03 Ciurumelea et al. (2023): >18K open-source Python/Java projects. Structural
+  elements (especially parameter and return descriptions) are widely used. Most are
+  short (about 6-9 words), but some are hundreds of words. Python docstrings tend to be
+  longer than Java comments.
+- D05 Kruse et al. (2024): controlled experiment on LLM-assisted documentation with 20
+  professionals and 30 students. Prompt quality affects generated documentation;
+  generated docs still need human judgment. Emerging evidence, not settled practice.
+- D06 Meng et al. (2017): interviews/questionnaire with developers. Developers want API
+  documentation that supports concepts and tasks, not merely code-level descriptions;
+  examples and task-oriented information are important.
+- D07 Meng et al. (2020): 22 participants; documentation optimized using API-doc design
+  guidelines led to fewer errors and faster planning/execution than non-optimized docs.
+  Small sample but direct experimental support for document design guidelines.
+- D08 Robillard & DeLine (2010): field study of 440+ developers; documentation problems
+  are among API learning obstacles. Supports investing in intent, examples, and
+  task-relevant docs.
+- D09 Treude et al. (2020): documentation quality has 10 dimensions across structure,
+  content, and style; technical editors rated reference docs and READMEs relatively
+  well and blog articles less well.
+- C09 Oxenhorn et al. (2024): header comments are widely read (56% first), but examples
+  are the most commonly missing element (42%). This links docstring/API docs to real
+  developer needs.
+
+INTERPRETATION
+- For public APIs, write docstrings that let a caller use the function without reading
+  its body: purpose, parameters, returns, exceptions, side effects, constraints, and
+  examples where useful.
+- Follow the project's chosen style consistently (PEP 257/Google/reST/NumPy). The
+  evidence does not show one docstring style is universally best; consistency and
+  completeness matter more.
+- Avoid signature-repeating docstrings and boilerplate generated only to satisfy a
+  template. A docstring should add information.
+- Examples are high-value and often missing. Add runnable usage examples for non-trivial
+  APIs.
+- Document side effects and failure modes explicitly; these are common gaps.
+
+UNCERTAINTY
+- Direct causal evidence on docstring conventions is thinner than for naming/comments.
+- Much evidence concerns API documentation generally, not Python docstrings specifically.
+- D07 is small (22 participants); D05 is recent and LLM-specific.
+- Style guides differ in strictness and section formats; "best" is context-dependent.
+
+PRACTICAL GUIDANCE (evidence-weighted)
+1. Public API: docstring with intent, Args, Returns, Raises, side effects, constraints.
+2. Private/simple code: comment only when it adds information; do not force boilerplate.
+3. Use examples for non-obvious usage; keep them correct and runnable.
+4. Choose one docstring style per project and enforce it with tooling.
+5. Review generated docstrings for accuracy, specificity, and hallucinated behavior.

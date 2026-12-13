@@ -1,0 +1,66 @@
+NAMING / IDENTIFIER NOTES
+Review question: RQ1. What empirical evidence links identifier names to comprehension,
+defect finding, and maintenance?
+
+EVIDENCE
+- N01 Herka (2025) literature review: 35 articles, 1979-2021. 20 human-participant
+  experiments (57%) and 15 code-analysis studies (43%). Identifier style was studied
+  in 70% of the experiments; comprehension was the outcome in 90%. Code-analysis
+  studies were 80% Java-only; experiment samples were 43% Java. Notes methodological
+  gaps: small samples, one-at-a-time designs, student participants, limited language/
+  paradigm diversity. Evidence is skewed toward Java and a few repositories.
+- N03 Schankin et al. (2018): 88 Java developers, semantic-defect location task.
+  Descriptive compound names produced ~14% faster defect finding; effects disappeared
+  for a syntax-error task that did not require deep understanding. Experienced
+  developers benefited more than less experienced ones.
+- N04 Hofmeister et al. (2018): 72 C# developers. Word identifiers were comprehended
+  faster than letters/abbreviations; reported effect ~19% faster. Supports words over
+  cryptic abbreviations for comprehension.
+- N05 Binkley et al. (2019): 135 programmers and non-programmers. camelCase produced
+  higher accuracy than underscore style for all subjects; participants trained in
+  camelCase recognized camelCase identifiers faster. Style effect is about recognition/
+  accuracy, not necessarily all maintenance tasks.
+- N06 Scanniello et al. (2017): family of experiments with 100 participants in C and
+  Java. No significant difference in effort, effectiveness, or efficiency when fixing
+  faults with abbreviated vs full-word identifiers. Qualitative follow-up with six
+  professionals suggested abbreviated names encouraged a more methodical reading
+  strategy; developers rarely expanded abbreviations.
+- N07 Avidan & Feitelson (2017): small study with nine professional developers.
+  Variable names affected comprehension; misleading names were identified as a
+  practical concern. Small sample limits generalization.
+- N08 Beniamini et al. (2017): single-letter variable names can be meaningful in
+  context (e.g., loop indices, coordinates); name length alone is not a reliable
+  quality criterion.
+- N02 Butler et al. (2010): flawed identifiers in Java classes were associated with
+  lower source-code quality as measured by static analysis. Correlation, not proof of
+  causation.
+- N11 PEP 8: Python naming conventions (lowercase_with_underscores for functions/
+  variables, CapWords for classes, UPPER_CASE for constants). Authoritative convention,
+  not empirical evidence.
+
+INTERPRETATION
+- Prefer descriptive, pronounceable, searchable names that encode domain meaning.
+  Words beat cryptic abbreviations for comprehension; this is the most consistent
+  finding across experiments.
+- Consistency with local conventions may matter more than a universally "best" style.
+  camelCase vs underscores has mixed evidence; team/style-guide consistency is the
+  safer recommendation.
+- Short names are not automatically bad. Single letters can be appropriate in small,
+  conventional scopes; misleading or opaque names are the real problem.
+- Naming quality correlates with defect/quality metrics, but causality is unresolved.
+  Poor names may both cause confusion and signal deeper design problems.
+
+UNCERTAINTY
+- Most experiments use students or small professional samples and artificial tasks.
+- Evidence is heavily Java/C#; Python-specific naming evidence is thin.
+- Effect sizes are modest and task-dependent; no study establishes one naming scheme
+  as universally superior.
+- N07/N08 are small studies; treat detailed claims cautiously.
+
+PRACTICAL GUIDANCE (evidence-weighted, not a proven formula)
+1. Name for the domain concept, not the type or implementation detail.
+2. Use whole words; avoid ambiguous abbreviations except well-known local idioms.
+3. Keep names consistent with project conventions and searchable.
+4. Allow short conventional names in tiny scopes; avoid misleading names everywhere.
+5. Review names during code review; rename when understanding requires comments to
+   compensate for a bad name.

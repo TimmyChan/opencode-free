@@ -1,0 +1,57 @@
+LITERATURE REVIEW CHECKLIST
+Topic: Best practices for software documentation, with emphasis on variable
+       names, code comments, and docstrings.
+Started: 2026-12-13T02:05Z
+Completed: 2026-12-13T16:18Z
+Scope: Peer-reviewed software-engineering research, authoritative standards
+       (ISO/IEC/IEEE, W3C, language communities), and practitioner guides from
+       primary authors. Evidence first; expert guidance labelled as such.
+Review questions:
+  RQ1. What empirical evidence links identifier/variable naming to
+       comprehension, defect finding, and maintenance?
+  RQ2. When and how should code comments be written? What does research say
+       about comment quality, comment smells, and stale comments?
+  RQ3. What are established docstring/API-documentation conventions and what
+       evidence exists for their effects?
+  RQ4. How do naming, comments, and docstrings fit a broader documentation
+       strategy (information needs, docs-as-code, standards, tooling)?
+Inclusion:
+  - Empirical studies (controlled experiments, field studies, mining studies),
+    systematic reviews/mappings, and standards.
+  - Seminal books/guides where they are primary sources for a convention.
+  - 1990-present; older foundational work allowed.
+Exclusion:
+  - Vendor marketing/blog posts except as pointers to primary sources.
+  - Sources that cannot be inspected: metadata only, marked UNREAD, not cited.
+Outputs:
+  - checklist.txt (this file)
+  - searched.txt (every query + timestamp)
+  - to_read.txt (source queue + access status)
+  - notes_naming.txt, notes_comments.txt, notes_docstrings.txt,
+    notes_documentation.txt (evidence notes)
+  - synthesis.txt (evidence review)
+  - references.txt (every source cited in synthesis)
+
+TASKS
+[x] 1. Define review questions, scope, inclusion/exclusion criteria.
+[x] 2. Create research folder and checklist (this file).
+[x] 3. Search: naming/identifiers and program comprehension.
+[x] 4. Search: code comments, comment quality, stale/self-admitted debt.
+[x] 5. Search: docstrings, API documentation, documentation generation.
+[x] 6. Search: broader documentation evidence, standards, docs-as-code.
+[x] 7. Log all queries and timestamps in searched.txt.
+[x] 8. Triage candidates into to_read.txt; deduplicate.
+[x] 9. Read accessible sources; mark status only after inspection.
+[x] 10. Extract evidence vs interpretation vs uncertainty in notes_*.txt.
+[x] 11. Report search complete; user authorized synthesis ("GO AHEAD").
+[x] 12. Write synthesis.txt with traceable citation IDs.
+[x] 13. Ensure every cited source appears in references.txt.
+[x] 14. Integrity check: no invented or inaccessible sources cited.
+
+INTEGRITY CHECK (2026-12-13T16:18Z)
+- 36 unique source IDs cited in synthesis.txt.
+- 36 matching reference entries in references.txt.
+- No cited IDs missing from references; no uncited reference entries.
+- No malformed citation markers remain.
+- Access limits are recorded in to_read.txt; abstract-only sources are not
+  presented as full-text evidence.

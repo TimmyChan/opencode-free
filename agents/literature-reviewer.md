@@ -2,7 +2,6 @@
 description: Conducts literature reviews and maintains research records
 mode: all
 steps: 10
-color: "612519"
 permission:
   edit:
     "*": deny

@@ -1,0 +1,67 @@
+TO-READ / SOURCE QUEUE
+Status legend:
+  FULL      = full text or substantial sections inspected during this review
+  EXCERPT   = abstract + substantive excerpts/pages inspected
+  ABSTRACT  = abstract/metadata only (paywalled or not retrieved)
+  QUEUED    = candidate located; not yet inspected
+  METADATA  = record only; not cited as evidence
+Source IDs match notes_*.txt and references.txt.
+
+ID | Source | Status | Theme / notes
+---------------------------------------------------------------------------
+NAMING / IDENTIFIERS
+N01 | Herka, Identifier Names, Comprehension and Code Metrics: Literature Review (2025), Advances in Cognitive Psychology, DOI 10.5709/acp-0479-3 | EXCERPT | 35 articles, 1979-2021; 20 experiments, 15 code-analysis studies; Java-heavy; methodological review
+N02 | Butler, Wermelinger, Yu, Sharp, Exploring the Influence of Identifier Names on Code Quality (CSMR 2010), DOI 10.1109/CSMR.2010.27 | EXCERPT | flawed Java identifiers associated with lower static-analysis quality; correlation
+N03 | Schankin et al., Descriptive compound identifier names improve source code comprehension (ICPC 2018), DOI 10.1145/3196321.3196332 | EXCERPT | 88 Java devs; ~14% faster semantic-defect finding; effect absent for syntax task
+N04 | Hofmeister, Siegmund, Holt, Shorter identifier names take longer to comprehend (EMSE 2018), DOI 10.1007/s10664-018-9621-x | EXCERPT | 72 C# devs; words ~19% faster than letters/abbreviations
+N05 | Binkley et al., To CamelCase or under_score (ICPC 2019), DOI 10.1109/ICPC.2019.00035 | EXCERPT | 135 participants; camelCase higher accuracy; trained camelCase faster recognition
+N06 | Scanniello et al., Fixing faults in C and Java source code (TOSEM 2017), DOI 10.1145/3104029 | EXCERPT | 100 participants; no effort/effectiveness/efficiency difference for abbreviated vs full-word names
+N07 | Avidan & Feitelson, Effects of variable names on comprehension (ICPC 2017), DOI 10.1109/ICPC.2017.27 | ABSTRACT | 9 professionals; parameter names matter; small sample
+N08 | Beniamini et al., Meaningful identifier names: single-letter variables (ICPC 2017), DOI 10.1109/ICPC.2017.18 | ABSTRACT | single letters can convey meaning in context
+N09 | Feitelson et al.? An empirical study of rules for well-formed identifiers (2007) | METADATA | not used; metadata uncertain
+N10 | Binkley et al., Identifier style and comprehension family of studies (EMSE 2012) | METADATA | not used; metadata not verified
+N11 | PEP 8 naming/comment conventions (Python) | FULL | authoritative convention; guidance not evidence
+
+COMMENTS
+C01 | Rani et al., A decade of code comment quality assessment: SLR (JSS 2023), DOI 10.1016/j.jss.2022.111515 | FULL | 2353 screened / 47 relevant; 21 QAs; 87% Java; consistency dominant; student-heavy evaluations
+C02 | Rani et al., Do comments follow commenting conventions? Java/Python (SCAM 2021), DOI 10.1109/SCAM52516.2021.00028 | FULL | 700 class comments; ~80% follow writing/content; ~30% violate structure; guideline-practice mismatch
+C03 | Jabrayilzade et al., Taxonomy of inline code comment smells (EMSE 2024), DOI 10.1007/s10664-023-10425-5 | EXCERPT | 11 smell types; 2,447 comments; 8 projects; 41 practitioners; 27% fix acceptance; context-dependent
+C04 | Wen et al., A large-scale empirical study on code-comment inconsistencies (ICPC 2019), DOI 10.1109/ICPC.2019.00019 | ABSTRACT | 1.3B AST changes; 1,500 systems; 500 commits; inconsistency patterns
+C05 | Liu et al., Just-in-time obsolete comment detection and update (TSE 2023), DOI 10.1109/TSE.2021.3138909 | ABSTRACT | obsolete comments; millions of change samples; tooling
+C06 | Malik et al., Understanding the rationale for updating a function's comment (ICSM 2008) | METADATA | not used; metadata incomplete
+C07 | Song et al., Effects of code comments on issue resolution (COMPSAC 2020), DOI 10.1109/COMPSAC48688.2020.0-150 | ABSTRACT | 53k comments; 10 projects; non-functional comments relevant to issue resolution
+C08 | Börstler & Paech, Method chains and comments in readability/comprehension (TSE 2016), DOI 10.1109/TSE.2016.2527791 | EXCERPT | 104 students; comments affect perceived readability, not cloze-test comprehension
+C09 | Oxenhorn, Mor, Stern, Feitelson, The paradox of function header comments (arXiv 2024), arXiv:2401.07704 | FULL | 367 devs; 56% read headers first; 7.7% explicit guidelines; 42% missing examples; 59.6% functions undocumented
+C10 | Head et al., When not to comment: API documentation for C++ projects (ICSE 2018), DOI 10.1145/3180155.3180176 | ABSTRACT | mixed-methods; hidden contracts, side effects; documentation cost/benefit
+C11 | Ousterhout, A Philosophy of Software Design (2nd ed. 2021) | METADATA | expert guidance; not re-inspected here
+
+DOCSTRINGS / API DOCUMENTATION
+D01 | PEP 257 Docstring Conventions | FULL | one-line imperative; multi-line structure; args/returns/side effects/exceptions
+D02 | Google Python Style Guide, Comments and Docstrings | FULL | public/nontrivial/non-obvious docstrings; Args/Returns/Raises; no signature repetition
+D03 | Ciurumelea et al., Completing function documentation comments using structural information (EMSE 2023), DOI 10.1007/s10664-022-10284-6 | EXCERPT | >18K projects; parameter/return descriptions common; 6-9 words typical; Python longer
+D04 | Dooley, Tool support for commenting conventions (2021) | METADATA | not used; student report; metadata incomplete
+D05 | Kruse et al., Can developers prompt? Code documentation generation (ICSME 2024), DOI 10.1109/ICSME58944.2024.00058 | ABSTRACT | 20 professionals + 30 students; prompt quality matters; human review needed
+D06 | Meng et al., API documentation: what do software developers want? (JTWC 2017), DOI 10.1177/0047281617721853 | ABSTRACT | interviews/questionnaire; concepts, tasks, examples
+D07 | Meng et al., Optimizing API documentation: guidelines and effects (SIGDOC 2020), DOI 10.1145/3380851.3416759 | EXCERPT | 22 participants; optimized docs fewer errors and faster planning/execution
+D08 | Robillard & DeLine, A field study of API learning obstacles (EMSE 2010), DOI 10.1007/s10664-010-9150-8 | ABSTRACT | 440+ developers; documentation among API learning obstacles
+D09 | Treude et al., Beyond accuracy: assessing software documentation quality (FSE 2020), DOI 10.1145/3368089.3417045 | EXCERPT | 10 quality dimensions; structure/content/style; genre-dependent
+
+BROADER DOCUMENTATION / STANDARDS
+A01 | Theunissen et al., A mapping study on documentation in Continuous Software Development (IST 2022), DOI 10.1016/j.infsof.2021.106733 | ABSTRACT | 63 studies; challenges and practices
+A02 | Berger, Implementing structured authoring practices in a docs-as-code framework (SIGDOC 2024), DOI 10.1145/3641237.3691677 | ABSTRACT | industry experience; repository/tooling tradeoffs
+A03 | Diátaxis (Procida), official framework pages | FULL | tutorials/how-to/reference/explanation
+A04 | ISO/IEC/IEEE 26511:2018 managers of information for users | ABSTRACT | process standard; abstract only
+A05 | ISO/IEC/IEEE 26512:2026 acquirers/suppliers of information | ABSTRACT | process standard; abstract only
+A06 | ISO/IEC/IEEE 26513:2017 testers/reviewers of information | ABSTRACT | quality assurance standard; abstract only
+A07 | ISO/IEC/IEEE 26514:2022 design/development of information for users | ABSTRACT | content/structure standard; ISO page returned 403
+A08 | ISO/IEC/IEEE 26515:2018 information for users in agile | ABSTRACT | agile documentation standard; abstract only
+A09 | Laplante, Use a Pencil: On Writing Software Documentation Well (IEEE Computer 2024), DOI 10.1109/MC.2024.3374008 | EXCERPT | expert commentary; 5 Cs; autodocumentation caution
+A10 | Nassif & Robillard, Non-linear software documentation with interactive code examples (TOSEM 2025), DOI 10.1145/3702976 | ABSTRACT | 300+ participants; Casdoc; reveal-on-demand annotations
+A11 | Aghajani et al., Software documentation: the practitioners' perspective (ICSE 2020), DOI 10.1145/3377811.3380405 | ABSTRACT | 146 practitioners; task-specific documentation needs
+A12 | Zhi et al., Cost, benefits and quality of software development documentation (JSS 2015), DOI 10.1016/j.jss.2014.09.042 | ABSTRACT | systematic mapping; immature evidence
+A13 | Google developer documentation style guide | EXCERPT | industry guidance on audience, structure, style, tone
+
+LEGACY / BACKGROUND
+L01 | Kernighan & Plauger, The Elements of Programming Style (1978) | METADATA | classic guidance; not inspected
+L02 | McConnell, Code Complete (2nd ed. 2004) | METADATA | practitioner synthesis; not inspected
+L03 | Martin, Clean Code (2008) | METADATA | practitioner guidance; not inspected; treat as opinion

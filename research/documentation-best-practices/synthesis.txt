@@ -1,0 +1,309 @@
+DOCUMENTATION BEST PRACTICES: AN EVIDENCE REVIEW
+Focus: variable/identifier names, code comments, docstrings, and the broader
+documentation strategy that connects them.
+Review completed: 2026-12-13
+Method: rapid literature review. Ten initial deep searches plus follow-up
+retrieval and metadata verification. Core sources were read in full or in
+substantial sections; paywalled or inaccessible sources are used only at
+abstract/excerpt level and are marked accordingly in to_read.txt. This is not
+a systematic review or meta-analysis.
+
+EXECUTIVE SUMMARY
+1. The strongest evidence supports descriptive, domain-meaningful identifier
+   names; accurate, up-to-date comments that explain intent rather than restate
+   code; and structured public-API docstrings that cover parameters, returns,
+   exceptions, side effects, and examples.
+2. The evidence is weaker for universal style rules. camelCase vs underscores,
+   abbreviation bans, comment density targets, and one "best" docstring style
+   all have mixed or context-dependent support.
+3. The most defensible "best practice" is a maintained convention: clear names,
+   comments that add information and stay synchronized, docstrings for public
+   contracts, and documentation matched to audience and task. Tooling and review
+   matter as much as the initial writing.
+4. The main uncertainty is ecological validity: many studies use students, small
+   samples, Java/C# code, and short artificial tasks. Effects are real but often
+   modest, and long-term maintenance effects are understudied.
+
+1. WHAT "BEST PRACTICE" MEANS HERE
+Evidence. Research on documentation is heterogeneous: controlled experiments,
+repository mining, surveys, systematic reviews, standards, and practitioner
+guidance. A 2025 review of identifier-name research found 35 articles (1979-
+2021), split between 20 human-participant experiments and 15 code-analysis
+studies; it highlights small samples, Java-heavy samples, and limited language/
+paradigm diversity [N01]. A systematic review of comment-quality research
+screened 2,353 papers and retained 47, finding 21 different quality attributes
+[C01].
+
+Interpretation. "Best practice" should be read on a hierarchy:
+- Strong: findings replicated across studies and tasks, or direct experimental
+  evidence with consistent direction.
+- Moderate: a few experiments plus observational support, or convergent
+  practitioner experience.
+- Weak: single small study, expert opinion, or convention without outcome data.
+Language style guides (PEP 8, PEP 257, Google) are authoritative conventions,
+not empirical proof. They are still useful because they encode community
+consensus and make code predictable [N11][D01][D02].
+
+Uncertainty. Publication bias, student samples, and short tasks can inflate
+apparent effects. Observational correlations (e.g., bad names and defects)
+cannot establish causation.
+
+2. IDENTIFIER AND VARIABLE NAMES
+Evidence. The most consistent experimental finding is that descriptive,
+whole-word names aid comprehension:
+- 88 Java developers found a semantic defect about 14% faster with descriptive
+  compound names than with shorter, less descriptive names; the advantage
+  disappeared for a syntax-error task that did not require deep understanding,
+  and was stronger for experienced developers [N03].
+- 72 C# developers reportedly comprehended word identifiers about 19% faster
+  than letters/abbreviations [N04].
+- 135 programmers and non-programmers made fewer errors with camelCase than
+  underscore style; participants trained in camelCase recognized it faster
+  [N05].
+- A family of experiments with 100 participants in C and Java found no
+  significant effort, effectiveness, or efficiency difference between
+  abbreviated and full-word names for fault fixing; a qualitative follow-up
+  suggested abbreviations encouraged more methodical reading [N06].
+- A small study of nine professionals found variable names affected
+  comprehension and highlighted misleading names as a practical risk [N07].
+- Single-letter names can be meaningful in context (loop indices, coordinates),
+  so length alone is not a reliable quality criterion [N08].
+- Flawed identifiers in Java classes were associated with lower static-analysis
+  quality; this is a correlation, not proof that names cause defects [N02].
+
+Interpretation. The evidence supports a preference for names that encode domain
+meaning, not a rigid length rule. "Descriptive" means a reader can infer purpose
+without tracing the implementation; it does not mean maximal length. Use whole
+words, avoid ambiguous abbreviations, and keep naming consistent with the
+project. Short conventional names are acceptable in small, obvious scopes.
+camelCase vs underscores is not settled; consistency and team convention are
+the safer recommendations than claiming one is universally superior.
+
+Practical guidance:
+1. Name the domain concept, not the type or implementation detail.
+2. Prefer searchable, pronounceable whole words; avoid cryptic abbreviations.
+3. Keep names consistent across the codebase and with the language style guide.
+4. Allow short names only in small, conventional scopes.
+5. Treat misleading names as defects; rename rather than explain them with a
+   comment.
+6. Review names during code review, especially public APIs and long-lived code.
+
+Uncertainty. Most experiments are short, single-task studies with students or
+small professional samples, skewed toward Java/C#. Python-specific naming
+evidence is thin. Effect sizes are modest and task-dependent. The Scanniello
+null result is a useful caution against overgeneralizing "longer is always
+better" [N06].
+
+3. CODE COMMENTS
+Evidence. Comment quality is multidimensional. The SLR identified consistency,
+completeness, accuracy, and readability as the most studied attributes, with
+consistency dominant; 87% of studies focused on Java, and evaluations often used
+students rather than practitioners [C01]. A study of 700 Java/Python class
+comments found developers followed writing-style and content conventions in
+about 80% of applicable cases but violated structure conventions in roughly 30%;
+guidelines and practice are mismatched [C02]. A taxonomy study labeled 2,447
+inline comments from eight projects and identified 11 smell types; 41
+practitioners generally agreed with the taxonomy but noted some smells can help
+comprehension in some contexts [C03].
+
+Stale and inconsistent comments are a maintenance problem. Large-scale mining
+found 1.3 billion AST changes across 1,500 systems and 500 commits, revealing
+recurring code-comment inconsistency patterns [C04]. Work on obsolete-comment
+detection uses large change datasets to predict and update comments [C05]. A
+mining study of 53k comments in 10 projects found non-functional information in
+comments relevant to issue resolution [C07].
+
+The effects of comments on comprehension are not uniform. An experiment with 104
+students found comment variants significantly affected perceived readability,
+but not comprehension measured by cloze-test accuracy; perceived readability was
+not a reliable proxy for comprehension [C08]. A survey of 367 developers found
+56% read header documentation first, but 42% said usage examples are usually
+missing; only 7.7% had explicit documentation guidelines, while 62.3% had none
+[C09]. Repository mining found 59.6% of functions undocumented, but when header
+comments were written they usually added information beyond the signature [C09].
+A mixed-methods study of C++ API docs found that missing documentation and side
+effects matter, but updating docs can provide limited value relative to
+maintainer cost; "when not to comment" is a real tradeoff [C10].
+
+Interpretation. Comments should explain what the code cannot convey cheaply:
+intent, rationale, tradeoffs, invariants, contracts, side effects, warnings, and
+non-obvious consequences. They should not translate the next line. Accuracy and
+up-to-dateness are central: PEP 8 states that comments which contradict the code
+are worse than no comments, and that keeping comments current is a priority
+[N11]. Templates can produce information-free boilerplate; a comment should earn
+its place by adding information [C09].
+
+Practical guidance:
+1. Comment why, not what: rationale, assumptions, invariants, side effects,
+   failure modes, and gotchas.
+2. Keep comments synchronized; update or delete them when code changes.
+3. Avoid redundant comments that merely restate the code.
+4. Use header/API comments for public or complex functions; include examples
+   when usage is non-obvious.
+5. Prefer renaming/restructuring over explanatory comments that compensate for
+   confusing code.
+6. Review comments for accuracy and usefulness, not just presence.
+
+Uncertainty. Much evidence is observational, and comment quality attributes are
+defined inconsistently [C01]. Comment smells are context-dependent [C03].
+Comments can improve perceived readability without improving comprehension
+[C08], so do not claim comprehension benefits from comment quantity. The
+long-term effect of comment maintenance practices is understudied.
+
+4. DOCSTRINGS AND API DOCUMENTATION
+Evidence. PEP 257 specifies one-line docstrings as imperative phrases that do
+not repeat the signature, and multi-line docstrings with a summary line, blank
+line, and details covering arguments, return values, side effects, exceptions,
+and call restrictions; public modules, functions, classes, and methods should
+have docstrings [D01]. The Google Python Style Guide requires docstrings for
+public APIs, nontrivial functions, and non-obvious logic; it recommends
+Args/Returns/Raises sections, caller-relevant side effects, and omission of
+docstrings that add no information [D02].
+
+An analysis of more than 18K open-source Python/Java projects found structural
+elements, especially parameter and return descriptions, are widely used. Most
+are short (about 6-9 words), but some are hundreds of words; Python docstrings
+tend to be longer than Java comments [D03]. A controlled test with 22
+participants found documentation optimized using API-doc design guidelines led
+to fewer errors and faster planning/execution [D07]. Interviews and surveys
+indicate developers want conceptual and task-oriented API documentation, not
+only code-level descriptions [D06]. A field study of 440+ developers identified
+documentation problems among API learning obstacles [D08]. Examples are
+especially valuable and often missing: 42% of surveyed developers said usage
+examples are usually lacking [C09].
+
+Interpretation. For public APIs, write docstrings that let a caller use the
+function without reading its body: purpose, parameters, returns, exceptions,
+side effects, constraints, and examples where useful. Follow one style
+consistently (PEP 257/Google/reST/NumPy); the evidence does not establish one
+style as universally best. Avoid signature-repeating and template-only
+docstrings. Document side effects and failure modes explicitly.
+
+Practical guidance:
+1. Public API: docstring with intent, Args, Returns, Raises, side effects, and
+   constraints.
+2. Add runnable examples for non-obvious APIs.
+3. Choose one docstring style per project and enforce it with tooling.
+4. Private/simple code: comment only when it adds information; do not force
+   boilerplate.
+5. Review generated or LLM-assisted docstrings for accuracy and hallucinated
+   behavior [D05].
+
+Uncertainty. Direct causal evidence on docstring conventions is thinner than
+for naming or comments. Much evidence concerns API documentation generally, not
+Python docstrings specifically. D07 is small, and D05 is recent and LLM-specific.
+Style guides differ in strictness and section formats.
+
+5. BROADER DOCUMENTATION STRATEGY
+Evidence. Documentation quality is multidimensional: a framework based on data/
+information quality identifies ten dimensions across structure, content, and
+style, and ratings vary by genre (reference docs and READMEs scored relatively
+well; blog articles had more problems) [D09]. Surveys of 146 practitioners found
+documentation issues include insufficient/inadequate content and obsolete or
+ambiguous information, and different tasks require different documentation
+types [A11]. A systematic mapping of 63 studies in Continuous Software
+Development found challenges including informal docs being hard to understand,
+documentation treated as waste, docs out of sync, and short-term focus; it
+recommends executable documentation, modern retrieval/transformation tools, and
+minimal documentation upfront with detailed design later [A01].
+
+Diátaxis distinguishes four documentation forms: tutorials (learning by doing),
+how-to guides (task completion), reference (accurate facts), and explanation
+(understanding why); blurring these purposes causes documentation problems
+[A03]. ISO/IEC/IEEE 26514 and 26515 provide process standards for designing/
+developing user information and for doing so in agile environments [A07][A08].
+A docs-as-code experience report describes benefits (version control, review,
+automation) and tooling/workflow tradeoffs [A02]. An interactive documentation
+format with code examples and reveal-on-demand annotations was adopted by most
+of 300+ field-study participants, though individuals revealed only a minority of
+available annotations [A10]. A systematic mapping of documentation cost/benefit/
+quality evidence concluded the evidence base is immature [A12]. Google's
+developer documentation style guide offers practitioner guidance on audience,
+structure, style, tone, and consistency [A13]. Expert commentary emphasizes clear
+writing and cautions that autodocumentation does not replace judgment [A09].
+
+Interpretation. Documentation is a product with audiences, tasks, and lifecycle
+costs. "Write more docs" is not a strategy. Match form to need, keep a single
+source of truth, version docs with code where appropriate, and maintain them.
+Generated reference docs and hand-written conceptual docs serve different
+purposes. Standards provide process checklists, not evidence that one format
+improves outcomes.
+
+Practical guidance:
+1. Identify audience and task before choosing document type.
+2. Use tutorials, how-to, reference, and explanation deliberately; link between
+   them.
+3. Keep a single source of truth; generate reference docs from code/API
+   definitions where possible.
+4. Put docs under version control and review them with code changes.
+5. Add examples, side effects, failure modes, and migration notes.
+6. Track documentation debt; stale docs are worse than missing docs when they
+   mislead.
+7. Measure by task success, accuracy, findability, and maintenance cost, not
+   volume or comment density.
+
+Uncertainty. Much broader-docs evidence is survey/experience-based; few
+controlled studies exist. Diátaxis and ISO standards are prescriptive, not
+empirically validated as total frameworks. Docs-as-code evidence is largely
+practitioner experience. A10 is a course field study, so industrial
+generalization is uncertain.
+
+6. INTEGRATED CHECKLIST
+Names
+- Use domain-meaningful, searchable whole words.
+- Keep naming consistent with project/language conventions.
+- Avoid misleading abbreviations; allow short conventional names in small
+  scopes.
+- Rename rather than comment around a bad name.
+
+Comments
+- Explain why, contracts, invariants, side effects, and warnings.
+- Do not restate code.
+- Keep comments synchronized; delete misleading/stale comments.
+- Use header comments for public/complex functions; include examples.
+- Review comments for accuracy, not just presence.
+
+Docstrings
+- Public APIs: purpose, Args, Returns, Raises, side effects, constraints.
+- Add examples for non-obvious usage.
+- Use one style consistently; lint it.
+- Omit docstrings that add no information; never repeat the signature.
+- Review generated docs for accuracy.
+
+Documentation system
+- Define audience and task; choose tutorial/how-to/reference/explanation.
+- Maintain a single source of truth; version docs with code.
+- Use docs-as-code where it fits; do not confuse tooling with quality.
+- Review and maintain docs like code; track debt.
+- Measure task success, accuracy, findability, and maintenance cost.
+
+7. EVIDENCE STRENGTH AND RESEARCH GAPS
+Strongest evidence:
+- Descriptive names improve comprehension on semantic tasks [N03][N04].
+- Inaccurate/stale comments are a real maintenance problem [C01][C04][C05].
+- Public-API docstrings benefit from structure and examples [D02][D07][C09].
+- Documentation should match audience and task [A11][A03].
+
+Mixed or weak evidence:
+- camelCase vs underscore [N05 vs N06/N01].
+- Abbreviation bans; short names can be meaningful [N06][N08].
+- Comment quantity/density as a quality metric [C01][C08].
+- One universally best docstring style [D01][D02][D03].
+- Docs-as-code and specific documentation frameworks as causal improvements
+  [A02][A03][A12].
+
+Gaps:
+- Python-specific naming experiments.
+- Longitudinal studies of comment/docstring maintenance and defect effects.
+- Industrial samples beyond Java/C# and small student cohorts.
+- Validated, multidimensional comment-quality metrics.
+- Causal effects of documentation structure on task success.
+- Human-review practices for LLM-generated documentation.
+
+BOTTOM LINE
+The evidence does not support a single universal documentation formula. It does
+support a coherent, maintainable practice: descriptive names, comments that add
+non-obvious information and stay accurate, structured docstrings for public
+contracts, and documentation that is deliberately matched to audience, task, and
+lifecycle. Treat style guides as defaults to adapt, and treat review/maintenance
+as part of the practice rather than an afterthought.

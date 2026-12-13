@@ -1,0 +1,71 @@
+CODE COMMENT NOTES
+Review question: RQ2. When and how should code comments be written? What does research
+say about comment quality, comment smells, and stale comments?
+
+EVIDENCE
+- C01 Rani et al. (2023) SLR: 2,353 papers screened, 47 relevant; 21 comment quality
+  attributes. Consistency, completeness, accuracy, and readability dominate. 87% of
+  studies focus on Java. Assessment is often manual/heuristic and evaluations often use
+  students rather than practitioners.
+- C02 Rani et al. (2021): 700 Java/Python class comments. Developers followed writing-
+  style and content conventions in about 80% of applicable cases, but violated structure
+  conventions in roughly 30%. Project-specific guidelines often conflicted with or
+  clarified standard guidelines. Guidelines and practice are mismatched.
+- C03 Jabrayilzade et al. (2024): multivocal review plus manual labeling of 2,447 inline
+  comments from 8 open-source projects (4 Java, 4 Python); taxonomy of 11 inline comment
+  smell types. Survey of 41 practitioners generally agreed with the taxonomy, but noted
+  some smells can help comprehension in some scenarios. Fix PRs/issues had 27% acceptance.
+- C04 Wen et al. (2019): large-scale mining of code-comment inconsistencies; reported
+  1.3 billion AST changes across 1,500 systems and 500 commits. Establishes that
+  inconsistencies are common and evolve with code, but is observational.
+- C05 Liu et al. (2023): just-in-time obsolete-comment detection/update; millions of
+  change samples. Supports stale comments as a maintenance problem and tooling target.
+- C07 Song et al. (2020): 53k comments across 10 open-source projects. Non-functional
+  information in comments was relevant to issue resolution. Observational; not proof
+  that comments cause faster resolution.
+- C08 Börstler & Paech (2016): 104 students. Comment variants affected perceived
+  readability significantly, but there were no significant differences in comprehension
+  measured by cloze-test accuracy. Perceived readability is not a reliable proxy for
+  comprehension.
+- C09 Oxenhorn et al. (2024): survey of 367 developers plus mining of 21,140 Python
+  files. 56% read header documentation first; 26% said functions are undocumented, 47%
+  said most are undocumented, 27% said most are documented. Only 7.7% had explicit
+  documentation guidelines; 62.3% had none. 42% said usage examples are usually missing.
+  Repository mining found 59.6% of functions undocumented, but documented functions
+  usually added information beyond the signature.
+- C10 Head et al. (2018): mixed-methods study of C++ API docs. Missing documentation and
+  side effects matter; updating docs can have limited value relative to maintainer cost.
+  Supports "comment when it adds information the code cannot convey cheaply."
+- C11 not used (expert book, not inspected this review).
+- C06 not used (metadata only).
+
+INTERPRETATION
+- Comments should explain intent, rationale, contracts, invariants, warnings, and
+  non-obvious consequences -- not restate what the code plainly does.
+- Accuracy and up-to-dateness are central. A misleading comment is worse than no comment
+  (also PEP 8's position). Stale comments are a predictable maintenance failure.
+- "Good commenting" is multi-dimensional: content, structure, consistency, readability,
+  and accuracy. There is no single quality metric.
+- Comment smells are context-dependent. Obvious or redundant comments are often noise,
+  but some "smelly" comments may still help novices or preserve local context.
+- Header/API comments are widely read, but developers often skip writing them because
+  they believe code is self-documenting or fear staleness. Templates can generate
+  information-free boilerplate.
+- Comments are not a substitute for clear code. Prefer renaming/restructuring when a
+  comment is compensating for confusing code.
+
+UNCERTAINTY
+- Many studies are observational or use student samples; causal effects on maintenance
+  are hard to isolate.
+- Quality attributes are defined inconsistently across studies.
+- Comment smell taxonomies are recent and not universally validated.
+- C08 suggests perceived readability and comprehension can diverge; do not overclaim
+  comprehension benefits from comments.
+
+PRACTICAL GUIDANCE (evidence-weighted)
+1. Comment why, not what: rationale, tradeoffs, invariants, side effects, gotchas.
+2. Keep comments synchronized; update or delete them when code changes.
+3. Avoid redundant comments that merely translate the next line.
+4. Use comments for public contracts and non-obvious behavior; use docstrings for APIs.
+5. Prefer clear names/structure over explanatory comments when possible.
+6. Review comments for accuracy and usefulness, not just presence.

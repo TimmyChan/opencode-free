@@ -1,0 +1,69 @@
+BROADER DOCUMENTATION NOTES
+Review question: RQ4. How do naming, comments, and docstrings fit a broader
+documentation strategy (information needs, docs-as-code, standards, tooling)?
+
+EVIDENCE
+- A11 Aghajani et al. (2020): two surveys with 146 practitioners. Documentation issues
+  include insufficient/inadequate content and obsolete/ambiguous information.
+  Different tasks require different documentation types. Supports task- and audience-
+  specific documentation.
+- A01 Theunissen et al. (2022): systematic mapping of 63 studies on documentation in
+  Continuous Software Development. Challenges: informal docs hard to understand, docs
+  seen as waste, productivity measured only by working software, docs out of sync,
+  short-term focus. Recommends executable documentation, modern retrieval/transformation
+  tools, minimal documentation upfront plus detailed design later.
+- A02 Berger (2024): experience report on structured authoring in a docs-as-code
+  framework. Docs-as-code enables version control, review, and automation but introduces
+  tooling and workflow tradeoffs. Industry insight, not controlled evidence.
+- A03 Diátaxis (Procida): four documentation forms -- tutorials (learning by doing),
+  how-to guides (task completion), reference (accurate facts), explanation (understanding
+  why). Blurring these purposes causes documentation problems. Prescriptive framework,
+  widely used but not empirically validated as a whole.
+- A07 ISO/IEC/IEEE 26514:2022: standard for design/development of information for users.
+- A08 ISO/IEC/IEEE 26515:2018: standard for information for users in agile environments.
+  These are process standards; they prescribe planning, design, review, and maintenance
+  activities rather than causal effects.
+- A09 Laplante (2024): expert commentary; emphasizes clear writing ("5 Cs") and cautions
+  that autodocumentation does not replace judgment. Expert opinion.
+- A10 Nassif & Robillard (2025): interactive documentation format (Casdoc) with code
+  examples and reveal-on-demand annotations; field study with 300+ participants.
+  Most adopted Casdoc over a baseline and used annotations, but individuals revealed
+  only a minority of available annotations. Supports non-linear, example-centered docs.
+- A12 Zhi et al. (2015): systematic mapping of cost/benefit/quality of documentation;
+  evidence base is immature and heterogeneous. Use as a caution, not a precise estimate.
+- A13 Google developer documentation style guide: practitioner guidance on audience,
+  structure, style, tone, and consistency. Authoritative industry guidance, not research.
+- D09 Treude et al. (2020): 10 quality dimensions across structure, content, and style;
+  quality is multidimensional and genre-dependent.
+
+INTERPRETATION
+- Documentation is a product with audiences, tasks, and lifecycle costs. "Write more
+  docs" is not a strategy; match form to need.
+- Separate tutorials, how-to, reference, and explanation. Mixing them makes docs serve
+  no one well.
+- Treat docs as code where appropriate: version control, review, tests/linting, and
+  automated publishing. But docs-as-code is a means, not a guarantee of quality.
+- Keep documentation close to the artifact it describes, but do not duplicate a single
+  source of truth. Generated reference docs and hand-written conceptual docs serve
+  different purposes.
+- Standards provide process checklists (plan, design, review, maintain), not evidence
+  that one document format improves outcomes.
+- Measure documentation by task success, accuracy, findability, and maintenance cost,
+  not volume or comment density.
+
+UNCERTAINTY
+- Much broader-docs evidence is survey/experience-based; few controlled studies.
+- Diátaxis and ISO standards are prescriptive, not empirically validated as total
+  frameworks.
+- Docs-as-code evidence is largely practitioner experience; tooling effects are context-
+  dependent.
+- A10 is a field study in a course setting; generalization to industrial docs is unclear.
+
+PRACTICAL GUIDANCE (evidence-weighted)
+1. Identify audience and task before choosing document type.
+2. Use tutorials, how-to, reference, and explanation deliberately; link between them.
+3. Keep a single source of truth; generate reference docs from code/API definitions
+   where possible.
+4. Put docs under version control and review them with code changes.
+5. Add examples, side effects, failure modes, and migration notes where relevant.
+6. Track docs debt; stale docs are worse than missing docs when they mislead.
