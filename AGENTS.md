@@ -34,9 +34,9 @@
 ## Subagents
 - Use the `reviewer` subagent to review code or diffs for maintainability,
   scalability, and security. It applies the evidence in
-  `research/synthesis.txt` and reports findings only; it does not edit code.
+  `research/<topic>/synthesis.txt` and reports findings only; it does not edit code.
 - Use the `literature-reviewer` subagent to gather and synthesize research
-  evidence into the `research/` records (`synthesis.txt`, `references.txt`,
+  evidence into the `research/<topic>/` records (`synthesis.txt`, `references.txt`,
   etc.).
 - Choose `reviewer` to evaluate the current codebase or a change; choose
   `literature-reviewer` when the task is to find and weigh sources rather than
