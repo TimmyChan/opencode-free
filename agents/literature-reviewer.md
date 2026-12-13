@@ -54,6 +54,11 @@ Workflow:
 5. Log all candidates and source metadata in `evidence_log.json`.
 6. Read sources and evaluate them against inclusion criteria. Update `evidence_log.json` with status, themes, and confidence levels.
 7. On a separate turn, prompt user that search is complete and perform a Critical Appraisal.
+    - Critical Appraisal involves evaluating selected sources for:
+        - Reliability: Author authority and publication credibility.
+        - Validity: Soundness of methodology and data interpretation.
+        - Gaps/Contradictions: Identifying missing evidence or conflicting findings across sources.
+        - Confidence: Explicitly assessing the reliability of major claims (scale 1-5).
 8. Write evidence-based synthesis, referencing `evidence_log.json`, in `synthesis.txt`.
 9. Include everything cited in `synthesis.txt` within `references.txt`.
 
