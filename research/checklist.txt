@@ -1,0 +1,42 @@
+LITERATURE REVIEW CHECKLIST
+Topic: Software engineering best practices for code that is functional AND
+       maintainable, scalable, and secure.
+Started: 2026-12-13T01:34Z
+Scope: scholarly/authoritative sources; breadth over depth; evidence-based.
+
+[x] 1. Define review questions and inclusion criteria
+[x] 2. Search: foundational texts / body of knowledge
+[x] 3. Search: maintainability (tech debt, code smells, modularity, reviews)
+[x] 4. Search: scalability (architecture, distributed systems, performance, DDD)
+[x] 5. Search: security (secure coding, SSDLC, threat modeling, supply chain)
+[x] 6. Search: empirical evidence / systematic reviews / standards
+[x] 7. Record every query + timestamp in searched.txt
+[x] 8. Triage results into to_read.txt (dedupe)
+[x] 9. Read accessible sources; mark read only after inspection
+[x] 10. Extract evidence vs interpretation vs uncertainty
+[x] 11. Write synthesis.txt organized by quality attribute + cross-cutting themes
+[x] 12. Ensure every citation in synthesis.txt appears in references.txt
+[x] 13. Final integrity check (no invented/inaccessible sources)
+
+VERIFICATION RUN 2026-12-13T01:40Z
+- 70 unique citation IDs in synthesis.txt; all 70 present in references.txt.
+- 0 cited-but-missing; only X01/X02 (background, explicitly uncited) extra.
+- No METADATA-only X-source cited as evidence.
+- Authors omitted where unverified; locators given only where known/verified.
+- Paywalled ISO 25010 marked ABSTRACT+preview throughout.
+
+INCLUSION CRITERIA
+- Peer-reviewed papers, systematic reviews, standards (ISO/IEEE/NIST/OWASP),
+  authoritative books, and lab/industry technical reports.
+- Published preferably 2000-present; seminal older works allowed if foundational.
+- Must be locatable with a stable URL/DOI/ISBN.
+EXCLUSION
+- Blog posts / vendor marketing unless used only as pointers to primary sources.
+- Sources I cannot access: record metadata only, mark UNREAD/abstract-only.
+
+OUTPUT FILES
+- checklist.txt (this file)
+- searched.txt  (query log with timestamps)
+- to_read.txt   (candidate queue with status)
+- synthesis.txt (evidence-based write-up)
+- references.txt (full bibliography, one per cited source)

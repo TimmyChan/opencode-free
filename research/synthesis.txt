@@ -1,0 +1,470 @@
+SYNTHESIS: ENGINEERING CODE THAT IS FUNCTIONAL, MAINTAINABLE, SCALABLE, AND SECURE
+Prepared 2026-12-13 (UTC). Evidence-based; citation IDs match references.txt.
+
+--------------------------------------------------------------------------
+0. REVIEW QUESTION AND METHOD
+--------------------------------------------------------------------------
+Question: which software-engineering practices have evidence for producing
+code that is not merely functional but also maintainable, scalable, and
+secure?
+
+Method: breadth-first search (20 queries, 5 batches; see searched.txt) over
+standards bodies (ISO, IEEE-CS, NIST, OWASP, CISA), peer-reviewed venues
+(IEEE TSE, ACM TOSEM/TSE, EMSE, JSS, IST, ICSE, FSE, MSR, SANER, ICSME),
+and open preprints. Sources were triaged into to_read.txt. Full text was read
+for open sources (SEC01, SEC09, S03); abstracts plus substantive excerpts were
+read for the rest. Paywalled standards were read only through public previews
+(S01) and are labelled accordingly.
+
+Limitations: no subscription database (Scopus/WoS) search; several primary
+papers are abstract-only; evidence is skewed toward Java/OSS and toward
+self-reported industrial surveys. Absence of evidence below is not evidence
+of absence.
+
+--------------------------------------------------------------------------
+1. FRAMING: "QUALITY" IS A PROFILE, NOT A SINGLE METRIC
+--------------------------------------------------------------------------
+Evidence. ISO/IEC 25010:2023 defines nine product-quality characteristics:
+functional suitability, performance efficiency, compatibility, interaction
+capability, reliability, security, maintainability, flexibility, and safety
+[S01]. Maintainability decomposes into modularity, reusability, analysability,
+modifiability, and testability. Security decomposes into confidentiality,
+integrity, non-repudiation, accountability, authenticity, and resistance.
+Scalability is explicitly a sub-characteristic of flexibility, not of
+maintainability [S01]. SWEBOK v4 elevates architecture, operations, and
+security to standalone knowledge areas and folds agile/DevOps into most areas
+[S02].
+
+Interpretation. Maintainability, scalability, and security are separate
+quality attributes that interact; they must be elicited, designed for, and
+measured separately. A practice that improves one can degrade another
+(e.g., distribution improves independent scaling but adds network failure
+modes and operational complexity).
+
+Uncertainty. The standard is a vocabulary/model, not evidence that any
+particular practice achieves a target level [S01]. Numeric targets must come
+from requirements and measurement, not from the standard.
+
+--------------------------------------------------------------------------
+2. MAINTAINABILITY
+--------------------------------------------------------------------------
+2.1 Complexity, code smells, and technical debt: real but conditional signal
+Evidence. A tertiary review of 40 secondary studies on code smells and
+refactoring catalogues detection approaches, tools, and refactorings, and
+notes that smells increase technical debt and affect maintenance/evolution
+[M01]. A large empirical study across 395 releases of 30 projects and 17,350
+manually validated smell instances found that size/complexity smells
+(Long Method, Spaghetti Code, Complex/God Class) are the most diffused and
+that smelly classes have higher change- and fault-proneness [M03]. However, a
+separate systematic review of the "code smell effect" concluded there is no
+strong evidence that smells correlate with maintenance effort or architectural
+quality, that human smell detection has low agreement, and that findings are
+inconsistent [M02].
+
+Interpretation. The most defensible reading is conditional: high
+size/complexity is a useful, cheap warning signal, but smell counts are not a
+valid universal quality metric. Prefer structural metrics (size, coupling,
+change/fault history) over smell labels when prioritizing refactoring.
+
+Uncertainty. Divergent results are plausibly explained by smell type,
+detection method (metric-based vs manual), and project context, but the
+literature has not resolved this [M02][M03].
+
+2.2 Technical-debt management is process work, not only code work
+Evidence. A systematic mapping study identified 39 technical-debt
+quantification approaches and found cost concepts far better quantified than
+benefit, with most approaches focused on retrospective remediation rather than
+strategic debt-taking [M04]. An agile-focused mapping of 39 articles found
+refactoring is the unanimously recognized repayment practice, with backlogs
+used to expose and monitor debt [M05].
+
+Self-admitted technical debt (SATD) research shows debt is communicated in
+comments, commits, issues, and pull requests; a simple tag-matching baseline
+performs comparably to elaborate detectors, suggesting identification has been
+over-complicated [M06]. Removing a TODO/FIXME comment often does not fix the
+debt: in one study 58% of comment removals did not address the underlying
+problem [M07]. In code review, 28-48% of SATD comments are introduced during
+review, and review records containing SATD are 6-7% less likely to be accepted
+and need 2-3 more revisions [M08]. ML projects carry roughly twice the SATD of
+non-ML projects [M09].
+
+Interpretation. Make debt visible and owned (backlog items with interest/
+principal, not just comments), and treat comment removal as a code change that
+must be verified. SATD is a leading indicator, not a fix.
+
+2.3 Modularity and information hiding
+Evidence. Ousterhout argues from design experience that complexity is the
+root problem and that "deep" modules (simple interface, substantial hidden
+functionality) minimize the complexity a module imposes on the rest of the
+system; shallow modules and information leakage create change ripple effects
+[C01]. This is a reasoned design argument, not a controlled experiment.
+
+Interpretation. Optimize for the cost of change: hide design decisions likely
+to change, keep interfaces small relative to functionality, and avoid
+temporal decomposition (structuring by order of execution).
+
+Uncertainty. "Deep vs shallow" resists objective measurement; evidence is
+expert synthesis and case experience, not causal data [C01].
+
+2.4 Readability and naming: small effects, consistent direction
+Evidence. Controlled studies find:
+- Words as identifiers yield ~19% faster defect finding than letters or
+  abbreviations [C04].
+- Minimizing nesting reduces reading time and increases comprehension
+  confidence and bug-finding (275 participants) [C05].
+- Linguistic antipatterns and lexical inconsistencies measurably increase
+  cognitive load (fNIRS/eye tracking) [C02][C03].
+- Cyclomatic and cognitive complexity are only modest predictors of
+  understandability, and neither predicts issue severity; low values suggest
+  good understandability, high values do not prove the opposite [C06].
+- Developers themselves rank readability, structure, and documentation as
+  core quality properties [C07]; naming practices are highly variable across
+  2.6M identifiers [C08].
+
+Interpretation. Naming, nesting, and consistency are cheap, low-risk
+investments with replicated (if modest) benefits. Do not use complexity
+thresholds as gates without human review.
+
+2.5 Documentation
+Evidence. A systematic mapping of 69 papers found documentation research
+immature, with cost neglected relative to benefit/quality, and called for
+stronger empirical evidence [P16]. Surveys of 146 practitioners catalogue
+documentation shortcomings and task-specific needs [P17]; an industrial case
+showed usage differs between implementation and maintenance tasks [P18].
+DORA reports identify high-quality internal documentation as a capability
+associated with better delivery and operational performance [P15].
+
+Interpretation. Document decisions and interfaces (the "why" and the
+contract), not restatements of code; treat docs as versioned artifacts with
+owners.
+
+2.6 Code review is a maintainability mechanism, not just a bug filter
+Evidence. In a study of Qt/VTK/ITK, low review coverage and participation were
+associated with up to 2 and 5 additional post-release defects respectively
+[P02]; reviewer expertise also matters [P03]. In PSP data, review rates at or
+below ~200 LOC/hour found nearly two-thirds of design defects and more than
+half of code defects, with effectiveness declining at faster rates [P01].
+Defect-type studies found ~75% of review-found defects were non-functional/
+evolvability defects, and roughly 75:25 maintainability-to-functional changes
+in modern review [P04][P05]. Large-scale GitHub data associated review
+coverage with fewer reported security bugs [P06].
+
+Interpretation. Review is the highest-leverage practice for evolvability
+because it catches design/readability problems that tests cannot. Cap review
+size/rate and require reviewer expertise.
+
+--------------------------------------------------------------------------
+3. SCALABILITY AND ARCHITECTURE
+--------------------------------------------------------------------------
+3.1 Architecture is the main lever, but "microservices" is not a synonym
+for scalable
+Evidence. A mapping of 103 studies classifies microservice architecting
+research and finds industrial adoption potential uneven [A01]. An SLR of 72
+studies identifies scalability, performance, availability, monitorability,
+security, and testability as the dominant quality attributes and catalogues 19
+tactics; it notes scalability remains a concern especially when traded off
+against performance, and that maintainability is under-addressed [A02]. A 2025
+SLR screened 801 studies and analyzed 29, concluding research focuses mainly on
+deployment architecture, lacks comparative studies of patterns, and lacks
+comparable assessment methods [A03]. Practitioner studies report that
+"clearly defining service boundaries" is the hardest design problem, and that
+DDD plus business capability is the most used decomposition strategy [A04]
+[A11].
+
+Interpretation. Scalability comes from removing bottlenecks and enabling
+independent scaling of the constrained part, which may be achieved inside a
+modular monolith. Distribution buys independent deploy/scale at the cost of
+network partitions, consistency, latency, and operational overhead [A02][A04].
+
+3.2 Domain boundaries and measured decomposition
+Evidence. An evidence-based investigation (34 studies + 63 practitioners)
+finds DDD for microservices is widely used for boundary identification but
+suffers from inconsistent artifact understanding and lacks methodological
+support for process, model design, and knowledge acquisition [A06]. A mapping
+of 27 studies finds bounded context the dominant pattern, followed by Entity
+and Aggregate [A07]. Actor-driven decomposition with multi-level scalability
+assessment improved decomposition over DDD alone in two case studies [A05].
+
+Interpretation. Use domain boundaries as a hypothesis, then validate with
+static/dynamic dependency analysis and quantitative scalability/performance
+experiments. Do not treat DDD as a turnkey algorithm.
+
+Uncertainty. Case-study evidence for decomposition methods is promising but
+thin; ROI depends on team size, domain volatility, and operational maturity
+[A02][A04][A05].
+
+3.3 Modifiability tactics and architecture evaluation
+Evidence. SEI derives modifiability tactics from coupling, cohesion, and cost
+models and maps patterns to tactics [A08]; a later SEI report provides a
+method to analyze an architecture against maintainability scenarios [A09].
+Analysis of 15 years of ATAM data from 31 projects found modifiability was the
+dominant quality concern across project types, followed by performance,
+availability, and interoperability [A10].
+
+Interpretation. Evaluate architectures against concrete change scenarios
+before committing; prefer tactics that localize change and reduce ripple
+(e.g., encapsulation, semantic coherence, deferred binding).
+
+3.4 Evidence gap: performance/scalability assessment
+Evidence. The 2025 SLR explicitly reports a lack of comparative studies and
+comparable models; assessment is often deployment-focused [A03].
+
+Interpretation. Treat scalability claims as hypotheses requiring load tests,
+profiling, and capacity models. "We use microservices/Kubernetes" is not
+evidence of scalability.
+
+--------------------------------------------------------------------------
+4. SECURITY
+--------------------------------------------------------------------------
+4.1 Secure-development frameworks converge on the same practice set
+Evidence. A multivocal review of 28 secure software development methodologies
+(industry, government, academia; 2004-2022) maps practices to SDLC stages and
+shows convergence on: security training, security requirements, threat
+modeling/architectural risk analysis, secure coding standards, code review,
+static/dynamic analysis, penetration testing, and vulnerability response
+[SEC01]. NIST SSDF organizes practices into Prepare the Organization, Protect
+the Software, Produce Well-Secured Software, and Respond to Vulnerabilities,
+including secure coding (PW.5), code review/analysis (PW.7), and provenance
+(PS.3.2) [S03]. OWASP ASVS 5.0 provides verifiable application-security
+requirements, including a "Secure Coding and Architecture" chapter and an SBOM
+inventory requirement [S05]. CISA and international partners frame security as
+a manufacturer responsibility ("secure by design/default"), with three
+principles: own customer security outcomes, radical transparency, and
+leadership accountability [S06].
+
+Interpretation. The practice set is well established; the open question is
+assurance and effectiveness, not what the practices are.
+
+4.2 Effectiveness evidence is weaker than the practice consensus
+Evidence. The 28-methodology review found validation evidence limited and
+heterogeneous [SEC01]. A systematic mapping of 118 studies found most
+approaches are code-level static/dynamic analysis, i.e., concentrated late in
+the lifecycle [SEC02]; another mapping of 116 studies identified 37 frameworks
+but noted a lack of empirical evidence of application [SEC03]. A multivocal
+review of 109 sources found no direct causal evidence (e.g., controlled
+experiment) that threat modeling improves application security, while
+documenting perceived benefits and integration challenges [SEC05]. An SLR of
+26 threat-analysis techniques found procedures often imprecisely defined and
+quality assurance/validation limited [SEC06]. The original STRIDE descriptive
+study measured threats/hour, false positives, and false negatives with 57
+students, not field effectiveness [SEC07]. A 2019 SLR of 54 studies found most
+threat modeling remains manual with limited validation [SEC04].
+
+Interpretation. Absence of causal evidence is not evidence of ineffectiveness.
+Threat modeling is plausibly valuable for design flaws (which code analysis
+misses) but should be scoped, checklist-supported, and validated with
+attack/abuse cases or vulnerable-system benchmarks.
+
+4.3 Static analysis is a layer, not an assurance certificate
+Evidence. Consistently across independent evaluations:
+- Static C analyzers missed 47-80% of real-world vulnerabilities; combining
+  tools reduced misses to 30-69% at the cost of more flagged functions [P11].
+- For Python, no single SAST tool detected >40% of real-world vulnerabilities;
+  all tools combined detected 66.7% [P12].
+- Six Java static-analysis tools showed little-to-no agreement; precision
+  ranged 18-86% [P13].
+- An earlier study found 27% of C/C++ and 11% of Java vulnerabilities were
+  missed by all three tools, with recall near or below 50% [P14].
+- For Node.js, the three best tools combined detected 57.6% of vulnerabilities
+  at 0.11% precision [see P12 family; P11-P14 support the general pattern].
+
+Interpretation. Use SAST for cheap, continuous feedback on known patterns,
+combine tools, and require human triage. Do not treat a clean scan as
+evidence of security. Pair with dynamic testing, dependency scanning, and
+design review.
+
+4.4 Supply chain: visibility is necessary but insufficient
+Evidence. A review of 40 studies finds SBOMs used for vulnerability
+management, transparency, component assessment, risk assessment, and integrity,
+but adoption is blocked by generation tooling, data privacy, format
+standardization, sharing, cost, exploitability data, maintenance, analysis
+tooling, false positives, hidden packages, and tampering [SEC09]. NIST SP
+800-204D notes SBOMs identify components but do not by themselves provide
+enough information for vulnerability management [S04]. Research directions in
+supply-chain security describe three attack vectors (dependencies, build
+infrastructure, humans) and defenses including SCA, SBOM, OpenSSF Scorecard,
+SLSA, in-toto, and TUF [SEC08]. Empirical work shows SBOM generation can be
+manipulated by malicious insiders and that downstream scanners produced a 92%
+false-positive rate in a 2,414-repository study, with unreachable-code
+flagging a primary cause [SEC10][SEC11].
+
+Interpretation. Combine SBOM (inventory), provenance/attestation (SLSA,
+in-toto), dependency scanning with reachability analysis, and policy. Treat
+SBOM as data requiring integrity protection, not a trust anchor.
+
+4.5 Human and organizational factors dominate adoption
+Evidence. Interviews show real practices deviate markedly from published best
+practices because of team burden and cost-benefit trade-offs, with problems
+originating above the developer [SEC12]. A survey of 123 developers found
+developers are generally not dismissive of security; systemic barriers (lack
+of a security plan) and organizational support matter, and TDD use was
+associated with greater security effort [SEC13]. Interview work finds
+knowledge and motivation are intertwined [SEC14]. A 1,100-coder/59-country
+survey found some environments make little or no attempt at code security and
+that security culture does not automatically follow practice [SEC15]. An SSDF
+adoption study (37 survey, 8 interviews) found organizations often use custom
+frameworks rather than formal ones [SEC16]. A US/Japan survey (N=396/474)
+found in-house guidelines are widely used and more often mandatory than public
+guidelines [SEC17]. Ethnographic work shows developers accept shared
+responsibility but describe limits and rely on collective practice [SEC18].
+
+Interpretation. Security improves when it is designed into defaults, tooling,
+and policy, and when guidance is lightweight and locally adapted - not when
+responsibility is pushed onto individual developers alone.
+
+--------------------------------------------------------------------------
+5. CROSS-CUTTING DELIVERY PRACTICES (STRONGEST CORRELATIONAL EVIDENCE)
+--------------------------------------------------------------------------
+Evidence. DORA/Accelerate research consistently associates version control,
+deployment automation, continuous integration, trunk-based development,
+loosely coupled architecture, continuous testing, and monitoring/observability
+with higher software-delivery performance and, in several reports, with
+security integration [P15]. DORA 2021 also associated high-quality internal
+documentation and a generative culture with performance and lower burnout
+[P15].
+
+Important nuance/uncertainty. DORA 2022 reported that teams adopting
+loosely-coupled architecture and CD together were 43% more likely to report
+above-average error proneness than CD-only teams, which the authors interpret
+as possible transformation friction (J-curve) rather than a refutation
+[P15]. These are survey-based associations, not proof of causation.
+
+Interpretation. Small batches, automated feedback, and decoupled deployable
+units reduce the cost of change and the blast radius of failure - which serves
+maintainability, scalability, and security simultaneously.
+
+Testing evidence. TDD is context-dependent: a 27-study meta-analysis found a
+small positive quality effect and little-to-no productivity effect overall,
+with larger quality gains and larger productivity drops in industrial
+subgroups [P07]; Microsoft/IBM case studies reported 40-90% lower pre-release
+defect density at 15-35% higher initial development time [P08]; a family of 12
+experiments found novices did slightly better with iterative test-last than
+TDD [P09]; and a tertiary study found only 3% of primary studies appeared in
+all eight TDD SLRs, with conclusions varying by inclusion choices [P10].
+
+Interpretation. The reliable claim is "fast, automated, trustworthy tests
+enable change," not "TDD always improves quality." Test-first is one tactic
+within a broader test-automation strategy.
+
+--------------------------------------------------------------------------
+6. CONSOLIDATED PRACTICE SET, MAPPED TO ATTRIBUTES
+--------------------------------------------------------------------------
+(M) maintainability, (S) scalability, (SEC) security. Evidence strength in
+brackets: A = replicated/consistent empirical, B = single empirical study or
+survey, C = standards/expert consensus.
+
+Design
+- Define quality scenarios/targets per attribute (M,S,SEC) [C][S01][A09].
+- Modularize by information hiding; deep modules; explicit interfaces
+  (M,S) [C][C01][A08].
+- Separate domain boundaries; validate decomposition with dependency and
+  load data (M,S) [B][A05][A06].
+- Design secure defaults; least privilege; fail safe (SEC) [C][S06][S05].
+- Threat-model architecture and abuse cases (SEC) [C][SEC01][SEC05].
+
+Code
+- Intention-revealing names; low nesting; consistent lexicon (M) [A/B]
+  [C02-C05].
+- Coding standards + linters/formatters in CI (M,SEC) [C][S03][S05].
+- Avoid unsafe functions; parameterize queries; validate/encode input and
+  output; handle errors; log security events (SEC) [C][S03][S05].
+- Keep secrets out of source/build artifacts; use a secrets manager
+  (SEC) [C][S05].
+- Comment the non-obvious (why/contracts), not the obvious (M) [C][C01].
+
+Verification
+- Peer review with size/rate limits and expert reviewers (M,SEC) [A/B]
+  [P01-P06][S03].
+- Automated tests at unit/integration/e2e levels; fast feedback (M,SEC)
+  [B][P07-P10][P15].
+- SAST + dependency scanning + secret scanning in CI; combine tools and
+  triage (SEC) [A][P11-P14].
+- Dynamic testing/pen testing/fuzzing for runtime classes (SEC) [C]
+  [SEC01][SEC02].
+- Measure review coverage, change failure rate, lead time, MTTR
+  (M,S) [B][P15].
+
+Operations / supply chain
+- Version control everything; trunk-based flow; CI/CD automation
+  (M,S,SEC) [B][P15].
+- SBOM + provenance/attestation + reachability-aware vuln management
+  (SEC) [B][SEC08-SEC11][S04].
+- Observability, capacity/load testing, and scalability experiments
+  (S) [B][A03][P15].
+- Vulnerability response with SLAs and root-cause elimination (SEC)
+  [C][S03][S06].
+
+Organization
+- Security training, in-house (locally adapted) guidance, and executive
+  ownership (SEC) [B][SEC14-SEC17][S06].
+- Make the secure path the default path; minimize developer burden
+  (SEC) [B][SEC12][SEC13].
+- Track debt in backlogs with owners and interest (M) [B][M04-M08].
+
+--------------------------------------------------------------------------
+7. WHERE THE EVIDENCE IS STRONG VS WEAK
+--------------------------------------------------------------------------
+Strong / consistent:
+- Review coverage/participation and reviewer expertise correlate with fewer
+  post-release defects; review finds mostly evolvability defects
+  [P01-P06].
+- Static analyzers have high false-negative rates and low agreement; combining
+  helps but is insufficient [P11-P14].
+- SBOM/provenance are useful for visibility/integrity but insufficient alone
+  [S04][SEC08-SEC11].
+- Naming/nesting/lexical consistency measurably affect comprehension
+  [C02-C05].
+- Delivery capabilities (version control, CI/CD, trunk-based, automated
+  testing, observability) correlate with performance [P15].
+
+Mixed / conditional:
+- Code smells predict change/fault-proneness in large studies, but the smell
+  concept has weak agreement and inconsistent links to effort [M02][M03].
+- TDD improves quality in some contexts and not others [P07-P10].
+- Microservice decomposition improves scalability in case studies, but
+  comparative evidence is scarce and operational costs are real
+  [A02-A06].
+- Threat modeling is widely recommended but lacks causal effectiveness
+  evidence [SEC05][SEC06].
+
+Weak / mostly consensus:
+- Specific architecture tactics (encapsulation, defer binding) [A08][A09].
+- "Secure by design" principles and secure-coding checklists [S03][S05][S06].
+- Documentation quality prescriptions [P16-P18].
+
+--------------------------------------------------------------------------
+8. KEY UNCERTAINTIES AND RESEARCH GAPS
+--------------------------------------------------------------------------
+- No consensus measurement for maintainability or "code quality"; smell and
+  complexity metrics are proxies with known validity limits [M02][C06].
+- Scalability research lacks comparable models and pattern comparisons; most
+  assessments are deployment-centric [A03].
+- Causal evidence for threat modeling and many secure-SDLC activities is
+  missing [SEC01][SEC05].
+- SBOM tooling has accuracy, integrity, and usability deficits; false
+  positives can cause alert fatigue [SEC09-SEC11].
+- Most studies are OSS/Java or self-reported surveys; long-term industrial
+  field experiments are rare.
+- Trade-offs between attributes (e.g., security vs latency, distribution vs
+  consistency) are context-specific and under-quantified [A02][S01].
+
+--------------------------------------------------------------------------
+9. BOTTOM LINE
+--------------------------------------------------------------------------
+1. Functional correctness is necessary but not sufficient; quality must be
+   specified as a profile of attributes with measurable scenarios [S01][A09].
+2. The highest-confidence cross-attribute practices are small batches, version
+   control, automated testing, CI/CD, peer review, observability, and
+   dependency/provenance management [P01-P06][P11-P15][SEC08].
+3. Maintainability is best pursued through information hiding, localizing
+   change, readable code, and debt that is visible and owned - not through
+   smell-count targets [C01-C07][M01-M09].
+4. Scalability is an empirical property: decompose around domain boundaries,
+   then measure and iterate; architecture style alone does not guarantee it
+   [A01-A06].
+5. Security requires layered technical controls plus defaults, tooling, and
+   organizational ownership; no single tool or framework is sufficient
+   [S03][S05][S06][SEC01][SEC12-SEC18].
+6. Treat all "best practices" as context-dependent hypotheses; instrument
+   outcomes and revise. The literature repeatedly shows practice-outcome links
+   vary by context, measurement, and adoption quality.

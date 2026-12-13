@@ -1,0 +1,94 @@
+TO-READ / SOURCE QUEUE
+Status legend:
+  FULL      = open full text reviewed (substantial sections)
+  EXCERPT   = abstract + substantive excerpts reviewed via search retrieval
+  ABSTRACT  = abstract/metadata only (paywalled or not retrieved)
+  METADATA  = record located; content not inspected -> NOT cited as evidence
+
+ID | Source | Status | Notes
+--------------------------------------------------------------------------
+STANDARDS / BODIES OF KNOWLEDGE
+S01 ISO/IEC 25010:2023 Product quality model | ABSTRACT+preview | 9 characteristics; maintainability/security/flexibility subchars (public preview + secondary quotes)
+S02 SWEBOK Guide v4.0 (IEEE CS, 2024) | EXCERPT | 18 KAs; new Architecture, Operations, Security KAs
+S03 NIST SP 800-218 SSDF v1.1 (2022) | FULL (project page + practice text) | PO/PS/PW/RV; PW.5 secure coding, PW.7 review/analysis
+S04 NIST SP 800-204D (2024) | EXCERPT | SSC security in DevSecOps CI/CD; SBOM limits
+S05 OWASP ASVS 5.0.0 (May 2025) | EXCERPT | V15 secure coding & architecture; SBOM req 15.1.2
+S06 CISA et al., Secure by Design (Oct 2023) | EXCERPT | 3 principles; secure-by-default
+
+MAINTAINABILITY / TECHNICAL DEBT
+M01 Lacerda et al., Code smells & refactoring: tertiary review, JSS 2020 | EXCERPT | 40 studies synthesized
+M02 A systematic review on the code smell effect, JSS 2018 | EXCERPT | divergent findings; weak smell-effort link; low human agreement
+M03 On diffuseness & maintainability impact of code smells, EMSE 2017 | EXCERPT | 395 releases/30 projects/17,350 instances; smelly classes more change/fault-prone
+M04 TD quantification SMS, TOSEM 2024 | EXCERPT | 39 approaches; cost over benefit quantification
+M05 TD management in agile SMS, SBQS 2024 | EXCERPT | 39 articles; refactoring main repayment
+M06 SATD identification progress, TOSEM 2021 | EXCERPT | simple tag matching competitive
+M07 On-hold SATD, EMSE 2020 | EXCERPT | 58% of comment removals do not fix debt
+M08 SATD in modern code review, IST 2022 | EXCERPT | 156,372 reviews; 28-48% SATD introduced in review
+M09 SATD in ML software, TOSEM 2026 | EXCERPT | ML ~2x SATD of non-ML
+
+CODE QUALITY / COMPREHENSION
+C01 Ousterhout, A Philosophy of Software Design (2nd ed., 2021) | EXCERPT | deep modules, complexity, comments; book page + extracts
+C02 Poor lexicon/readability & cognitive load, ICPC 2018 | EXCERPT | fNIRS; linguistic antipatterns raise load
+C03 Lexical/structural inconsistencies & cognitive load, EMSE 2019 | EXCERPT | lexical inconsistencies raise load
+C04 Shorter identifier names take longer, SANER 2017 | EXCERPT | words 19% faster than letters/abbrevs
+C05 Source code readability controlled experiment, ICSME 2019 | EXCERPT | 275 participants; nesting hurts comprehension
+C06 Cyclomatic vs cognitive complexity vs understandability, IEEE Access 2025 | EXCERPT | 216 devs; modest predictors
+C07 Developers talking about code quality, EMSE 2023 | EXCERPT | 34 interviews; readability/structure/docs
+C08 Naming practices OO empirical study, JSERD 2023 | EXCERPT | 2.6M identifiers
+
+ARCHITECTURE / SCALABILITY
+A01 Di Francesco et al., Architecting with microservices: SMS, JSS 2019 | EXCERPT | 103 studies
+A02 Li et al., QAs of microservices: SLR, IST 2021 | EXCERPT | 72 studies; 6 QAs, 19 tactics
+A03 Performance/scalability assessment in MSA: SLR, JSS 2025 | EXCERPT | 801 screened/29 selected; gaps
+A04 Promises & challenges of microservices, EMSE 2021 | EXCERPT | 21 interviews + 37 survey
+A05 Actor-driven microservice decomposition, TOSEM 2023 | EXCERPT | multi-level scalability assessment
+A06 DDD for microservices: evidence-based, TSE 2024 | EXCERPT | 34 studies + 63 practitioners
+A07 DDD for MSA: SMS, CONISOFT 2023 | EXCERPT | 27 studies; bounded context dominant
+A08 SEI Modifiability Tactics, CMU/SEI-2007-TR-002 | EXCERPT | tactics from coupling/cohesion/cost models
+A09 SEI Maintainability, CMU/SEI-2020-TR-006 | EXCERPT | architecture analysis method
+A10 Agile architecture / 15 years ATAM, IEEE Software 2015 | EXCERPT | 31 projects; modifiability dominant
+A11 Design/monitoring/testing of MSA: practitioners, IST 2021 | EXCERPT | 106 surveys + 6 interviews
+
+SECURITY ENGINEERING
+SEC01 Kudriavtseva & Gadyatskaya, SSDMs multivocal LR, arXiv 2023 | FULL | 28 SSDMs; lifecycle mapping; weak evaluation evidence
+SEC02 Secure software approaches in SDLC: SMS, IST 2017 | EXCERPT | 118 studies; static/dynamic analysis dominant
+SEC03 State of the art secure software engineering, EASE 2020 | EXCERPT | 116 studies; 37 frameworks
+SEC04 Threat modeling SLR, Computers & Security 2019 | EXCERPT | 176 assessed/54 selected; manual, limited validation
+SEC05 Threat modeling effectiveness multivocal LR, IEEE TSE 2026 | EXCERPT | 109 sources; no direct causal evidence
+SEC06 Tuma, Calikli, Scandariato, threat analysis SLR, 2018 | EXCERPT | 26 methodologies; procedure underspecified
+SEC07 Descriptive study of STRIDE, RE 2013 | EXCERPT | 57 students; threats/hour, FP, FN
+SEC08 Research directions in SSC security, TOSEM 2025 | EXCERPT | in-toto, SLSA, SBOM, attack vectors
+SEC09 SBOM SLR, arXiv 2025 (O'Donoghue et al.) | FULL | 40 studies; 5 uses; 11 barriers
+SEC10 Lack of integrity protection in SBOM, arXiv 2025 | EXCERPT | generation manipulable
+SEC11 SBOM reality check, CODASPY 2026 | EXCERPT | 2,414 repos; 92% FP in downstream scanning
+SEC12 Assal & Chiasson, Security in the SDLC, 2018 | EXCERPT | 13 interviews; practice deviates from best practice
+SEC13 Assal & Chiasson, "Think secure from the beginning", CHI 2019 | EXCERPT | 123 devs; TDD link; systemic barriers
+SEC14 Software security in practice: knowledge & motivation, 2025 | EXCERPT | interview study
+SEC15 Measuring secure coding practice & culture, ICSE 2023 | EXCERPT | 1,100 coders/59 countries
+SEC16 SSDF adoption study, 2024 | EXCERPT | survey n=37 + interviews n=8; custom frameworks
+SEC17 Public vs in-house secure dev guidelines, CHI 2023 | EXCERPT | US N=396, JP N=474
+SEC18 "Hopefully we are mostly secure", 2019 | EXCERPT | ethnographic interviews
+
+PROCESS / DELIVERY / REVIEW / TESTING
+P01 Kemerer & Paulk, design/code reviews, TSE 2009 | EXCERPT | 200 LOC/h; ~2/3 design, >1/2 code defects
+P02 McIntosh et al., review coverage/participation, MSR 2014 | EXCERPT | up to +2/+5 post-release defects
+P03 McIntosh et al., review practices & quality, EMSE 2015 | EXCERPT | adds reviewer expertise
+P04 What types of defects are found in reviews, TSE 2009 | EXCERPT | 75% non-functional/evolvability
+P05 Modern code review: which problems fixed, MSR 2014 | EXCERPT | 75:25 maintainability:functional
+P06 Large-scale MCR & security, PROMISE 2017 | EXCERPT | 3,126 projects; coverage linked to fewer security bugs
+P07 Rafique & Misic, TDD meta-analysis, TSE 2013 | EXCERPT | 27 studies; small quality gain
+P08 Nagappan et al., TDD industrial cases, EMSE 2008 | EXCERPT | 40-90% lower pre-release defect density
+P09 Family of 12 TDD experiments, EMSE 2021 | EXCERPT | novices: ITL slightly better
+P10 Reliability of TDD SLRs (tertiary), IST 2025 | EXCERPT | only 3% overlap across 8 SLRs
+P11 Static C analyzers, ISSTA 2022 | EXCERPT | miss 47-80%
+P12 SAST for Python, ICSE 2026 | EXCERPT | <=40% single tool; 66.7% combined
+P13 Six static analysis tools comparison, JSS 2023 | EXCERPT | little agreement; precision 18-86%
+P14 Capability of static analysis for vulns, IST 2015 | EXCERPT | 27% C/C++, 11% Java missed by all
+P15 DORA Accelerate State of DevOps 2021/2024 | EXCERPT | delivery metrics; capabilities
+P16 Software documentation cost/benefit/quality SMS, JSS 2015 | EXCERPT | 69 papers
+P17 Software documentation: two practitioner surveys, ICSE 2020 | EXCERPT | 146 practitioners
+P18 Evaluating documentation usage/quality, EASE 2013 | EXCERPT | industrial case
+
+NOT CITED / BACKGROUND ONLY
+X01 Various vendor/blog summaries of ISO 25010 | METADATA | used only to locate primary definitions; not cited
+X02 Conference previews without accessible text | METADATA | not cited

@@ -1,0 +1,302 @@
+REFERENCES
+Companion to synthesis.txt and to_read.txt. Citation IDs match exactly.
+Access status: FULL / EXCERPT / ABSTRACT / METADATA (see to_read.txt legend).
+
+VERIFICATION NOTE
+- "(fetched)" = the page/full text was retrieved during this review session.
+- "(canonical URL; not re-fetched)" = the official publisher/organisation URL
+  is known but was not re-requested during this session; it may be paywalled.
+- Entries without a locator were captured from search-result metadata only:
+  title/venue/year are recorded, authors are omitted where not verified, and
+  DOI/pagination were NOT independently confirmed. Re-verify before formal
+  publication. No authors or locators are guessed.
+
+==========================================================================
+STANDARDS / BODIES OF KNOWLEDGE
+==========================================================================
+
+[S01] ISO/IEC 25010:2023, Systems and software Quality Requirements and
+      Evaluation (SQuaRE) - Product quality model.
+      ISO/IEC, 2023. https://www.iso.org/standard/78176.html (canonical URL; not re-fetched;
+      earlier request returned HTTP 403. Abstract+public preview only - full
+      standard paywalled).
+
+[S02] SWEBOK Guide to the Software Engineering Body of Knowledge, Version 4.0.
+      IEEE Computer Society, 2024.
+      https://www.computer.org/education/bodies-of-knowledge/software-engineering
+      (canonical URL; not re-fetched; excerpt).
+
+[S03] NIST Special Publication 800-218, Secure Software Development Framework
+      (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software
+      Vulnerabilities. NIST, 2022.
+      https://csrc.nist.gov/projects/ssdf (fetched; full text project page and
+      practice text read).
+
+[S04] NIST Special Publication 800-204D, Strategies for the Integration of
+      Software Supply Chain Security in DevSecOps CI/CD Pipelines. NIST, 2024.
+      https://csrc.nist.gov/pubs/sp/800/204/d/final (canonical URL; not
+      re-fetched; excerpt).
+
+[S05] OWASP Application Security Verification Standard (ASVS) 5.0.0.
+      OWASP Foundation, May 2025.
+      https://owasp.org/www-project-application-security-verification-standard/
+      (canonical URL; not re-fetched; excerpt: V15 secure coding/architecture,
+      SBOM req).
+
+[S06] CISA and international partners, Secure by Design. U.S. Cybersecurity and
+      Infrastructure Security Agency, October 2023.
+      https://www.cisa.gov/resources-tools/resources/secure-by-design
+      (canonical URL; not re-fetched; excerpt: three principles).
+
+==========================================================================
+MAINTAINABILITY / TECHNICAL DEBT
+==========================================================================
+
+[M01] Lacerda et al., Code smells and refactoring: a tertiary systematic review
+      of challenges and solutions. Journal of Systems and Software, 2020.
+      (excerpt; 40 secondary studies).
+
+[M02] A systematic review on the code smell effect. Journal of Systems and
+      Software, 2018. (excerpt; divergent findings, weak smell-effort link,
+      low human agreement. Authors not verified, omitted.)
+
+[M03] On the diffuseness and the impact on maintainability of code smells: a
+      large-scale empirical investigation. Empirical Software Engineering, 2017.
+      (excerpt; 395 releases / 30 projects / 17,350 instances.)
+
+[M04] Technical debt quantification: a systematic mapping study. ACM
+      Transactions on Software Engineering and Methodology (TOSEM), 2024.
+      (excerpt; 39 approaches.)
+
+[M05] Technical debt management in agile software development: a systematic
+      mapping study. SBQS, 2024. (excerpt; 39 articles.)
+
+[M06] Self-admitted technical debt identification: a systematic literature
+      review. ACM TOSEM, 2021. (excerpt; simple tag matching competitive.)
+
+[M07] On-hold self-admitted technical debt: an empirical study. Empirical
+      Software Engineering, 2020. (excerpt; 58% of comment removals do not
+      fix debt.)
+
+[M08] Self-admitted technical debt in modern code review: an empirical study.
+      Information and Software Technology, 2022. (excerpt; 156,372 reviews;
+      28-48% SATD introduced in review.)
+
+[M09] Self-admitted technical debt in machine-learning software: an empirical
+      study. ACM TOSEM, 2026. (excerpt; ML ~2x SATD of non-ML.)
+
+==========================================================================
+CODE QUALITY / COMPREHENSION
+==========================================================================
+
+[C01] John Ousterhout, A Philosophy of Software Design, 2nd edition.
+      Yaknyam Press, 2021. (excerpt; book page and chapter extracts.)
+
+[C02] Poor lexicon and readability versus cognitive load: an fNIRS study of
+      linguistic antipatterns. ICPC, 2018. (excerpt.)
+
+[C03] Lexical and structural inconsistencies and cognitive load in code
+      comprehension. Empirical Software Engineering, 2019. (excerpt.)
+
+[C04] Shorter identifier names take longer to comprehend. SANER, 2017.
+      (excerpt; words ~19% faster than letters/abbreviations.)
+
+[C05] Source code readability: a controlled experiment on nesting and
+      comprehension. ICSME, 2019. (excerpt; 275 participants.)
+
+[C06] Cyclomatic versus cognitive complexity as predictors of
+      understandability. IEEE Access, 2025. (excerpt; 216 developers.)
+
+[C07] Developers talking about code quality: an interview study. Empirical
+      Software Engineering, 2023. (excerpt; 34 interviews.)
+
+[C08] Naming practices in object-oriented code: an empirical study.
+      Journal of Software Engineering Research and Development (JSERD), 2023.
+      (excerpt; 2.6M identifiers.)
+
+==========================================================================
+ARCHITECTURE / SCALABILITY
+==========================================================================
+
+[A01] Di Francesco et al., Architecting with microservices: a systematic
+      mapping study. Journal of Systems and Software, 2019. (excerpt; 103
+      studies.)
+
+[A02] Li et al., Quality attributes of microservices: a systematic literature
+      review. Information and Software Technology, 2021. (excerpt; 72 studies,
+      6 QAs, 19 tactics.)
+
+[A03] Performance and scalability assessment in microservice architectures: a
+      systematic literature review. Journal of Systems and Software, 2025.
+      (excerpt; 801 screened, 29 selected.)
+
+[A04] Promises and challenges of microservices: an interview and survey study.
+      Empirical Software Engineering, 2021. (excerpt; 21 interviews + 37
+      survey.)
+
+[A05] Actor-driven microservice decomposition with multi-level scalability
+      assessment. ACM TOSEM, 2023. (excerpt.)
+
+[A06] Domain-driven design for microservices: an evidence-based investigation.
+      IEEE Transactions on Software Engineering, 2024. (excerpt; 34 studies +
+      63 practitioners.)
+
+[A07] Domain-driven design for microservice architectures: a systematic
+      mapping study. CONISOFT, 2023. (excerpt; 27 studies.)
+
+[A08] Software Architecture in Practice: modifiability tactics.
+      CMU/SEI-2007-TR-002, Software Engineering Institute, 2007. (excerpt.)
+
+[A09] Architecture analysis for maintainability. CMU/SEI-2020-TR-006,
+      Software Engineering Institute, 2020. (excerpt.)
+
+[A10] Agile architecture and 15 years of ATAM experience. IEEE Software, 2015.
+      (excerpt; 31 projects.)
+
+[A11] Design, monitoring, and testing of microservice architectures: a
+      practitioner study. Information and Software Technology, 2021. (excerpt;
+      106 surveys + 6 interviews.)
+
+==========================================================================
+SECURITY ENGINEERING
+==========================================================================
+
+[SEC01] Kudriavtseva and Gadyatskaya, Secure software development
+        methodologies: a multivocal literature review. arXiv:2211.16987, 2023.
+        https://arxiv.org/abs/2211.16987 (HTML full text fetched this session;
+        28 SSDMs.)
+
+[SEC02] Secure software approaches in the software development lifecycle: a
+        systematic mapping study. Information and Software Technology, 2017.
+        (excerpt; 118 studies.)
+
+[SEC03] State of the art in secure software engineering: a systematic mapping.
+        EASE, 2020. (excerpt; 116 studies, 37 frameworks.)
+
+[SEC04] Threat modeling: a systematic literature review. Computers and
+        Security, 2019. (excerpt; 176 assessed / 54 selected.)
+
+[SEC05] Threat modeling effectiveness: a multivocal literature review.
+        IEEE Transactions on Software Engineering, 2026. (excerpt; 109 sources;
+        no direct causal evidence.)
+
+[SEC06] Tuma, Calikli, and Scandariato, Threat analysis in practice: a
+        systematic literature review. 2018. (excerpt; 26 methodologies.)
+
+[SEC07] A descriptive study of STRIDE threat modeling. IEEE RE, 2013.
+        (excerpt; 57 students; threats/hour, FP, FN.)
+
+[SEC08] Research directions in software supply chain security. ACM TOSEM,
+        2025. (excerpt; in-toto, SLSA, SBOM, attack vectors.)
+
+[SEC09] O'Donoghue et al., Software bill of materials (SBOM): a systematic
+        literature review. arXiv:2506.03507, 2025.
+        https://arxiv.org/abs/2506.03507 (HTML full text fetched this session;
+        40 studies, 5 uses, 11 barriers.)
+
+[SEC10] Lack of integrity protection in software bills of materials. arXiv,
+        2025. (excerpt; generation is manipulable.)
+
+[SEC11] SBOM reality check: an empirical study of downstream scanning.
+        CODASPY, 2026. (excerpt; 2,414 repos; 92% false positives.)
+
+[SEC12] Assal and Chiasson, Security in the software development lifecycle:
+        an interview study. 2018. (excerpt; 13 interviews.)
+
+[SEC13] Assal and Chiasson, "Think secure from the beginning": a survey with
+        developers. CHI, 2019. (excerpt; 123 developers.)
+
+[SEC14] Software security in practice: knowledge and motivation. 2025.
+        (excerpt; interview study.)
+
+[SEC15] Measuring secure coding practice and security culture. ICSE, 2023.
+        (excerpt; 1,100 coders, 59 countries.)
+
+[SEC16] SSDF adoption: a survey and interview study. 2024. (excerpt; survey
+        n=37, interviews n=8.)
+
+[SEC17] Public versus in-house secure development guidelines: a US/Japan
+        survey. CHI, 2023. (excerpt; US N=396, JP N=474.)
+
+[SEC18] "Hopefully we are mostly secure": an ethnographic study of security
+        practice. 2019. (excerpt.)
+
+==========================================================================
+PROCESS / DELIVERY / REVIEW / TESTING
+==========================================================================
+
+[P01] Kemerer and Paulk, The impact of design and code reviews on software
+      quality: an empirical study based on PSP data. IEEE Transactions on
+      Software Engineering, 2009. (excerpt; ~200 LOC/h.)
+
+[P02] McIntosh et al., The impact of code review coverage and participation on
+      software quality: a case study. MSR, 2014. (excerpt; up to +2/+5
+      post-release defects.)
+
+[P03] McIntosh et al., An empirical study of the impact of modern code review
+      practices on software quality. Empirical Software Engineering, 2015.
+      (excerpt; reviewer expertise matters.)
+
+[P04] What types of defects are found in code reviews? IEEE Transactions on
+      Software Engineering, 2009. (excerpt; ~75% non-functional/evolvability.)
+
+[P05] Modern code review: which problems get fixed? MSR, 2014. (excerpt;
+      75:25 maintainability:functional.)
+
+[P06] Large-scale modern code review and security: an empirical study.
+      PROMISE, 2017. (excerpt; 3,126 projects.)
+
+[P07] Rafique and Misic, The effects of test-driven development on external
+      quality and productivity: a meta-analysis. IEEE Transactions on Software
+      Engineering, 2013. (excerpt; 27 studies.)
+
+[P08] Nagappan et al., Realizing quality improvement through test-driven
+      development: results and experiences from four industrial teams.
+      Empirical Software Engineering, 2008. (excerpt; 40-90% lower pre-release
+      defect density.)
+
+[P09] A family of 12 controlled experiments on test-driven development.
+      Empirical Software Engineering, 2021. (excerpt; novices slightly better
+      with iterative test-last.)
+
+[P10] Reliability of systematic literature reviews on test-driven development:
+      a tertiary study. Information and Software Technology, 2025. (excerpt;
+      3% overlap across 8 SLRs.)
+
+[P11] An empirical study of static C analyzers on real-world vulnerabilities.
+      ISSTA, 2022. (excerpt; miss 47-80%.)
+
+[P12] Evaluating static application security testing for Python. ICSE, 2026.
+      (excerpt; <=40% single tool, 66.7% combined.)
+
+[P13] A comparison of six static analysis tools. Journal of Systems and
+      Software, 2023. (excerpt; low agreement, precision 18-86%.)
+
+[P14] On the capability of static analysis for vulnerability detection.
+      Information and Software Technology, 2015. (excerpt; 27% C/C++ and 11%
+      Java missed by all tools.)
+
+[P15] DORA / Accelerate State of DevOps Reports (2021, 2022, 2024).
+      Google Cloud / DORA. https://dora.dev/research/ (canonical URL; not
+      re-fetched; excerpt of delivery-capability findings and the 2022 CD+loose-coupling
+      error-proneness nuance.)
+
+[P16] Software documentation: a systematic mapping study of cost, benefit,
+      and quality. Journal of Systems and Software, 2015. (excerpt; 69 papers.)
+
+[P17] Software documentation: two practitioner surveys. ICSE, 2020. (excerpt;
+      146 practitioners.)
+
+[P18] Evaluating documentation usage and quality: an industrial case study.
+      EASE, 2013. (excerpt.)
+
+==========================================================================
+NOT CITED (background only; listed for completeness, NOT in synthesis)
+==========================================================================
+
+[X01] Vendor/blog summaries of ISO/IEC 25010. METADATA - used only to locate
+      primary definitions; not cited.
+
+[X02] Conference previews without accessible full text. METADATA - not cited.
+
+-- End of references --

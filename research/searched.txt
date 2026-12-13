@@ -1,0 +1,39 @@
+SEARCH LOG (UTC)
+Format: timestamp | engine | query | notes
+Times are minute-resolution; the tool clock advanced only ~1 min during
+all searches, so batches are listed in execution order.
+
+2026-12-13T01:34Z | setup | -- | research/ dir created; checklist written
+
+-- Batch 1 --
+2026-12-13T01:35Z | websearch(deep) | "systematic literature review software maintainability code smells technical debt empirical evidence" | 8 results; SLRs on smells, TD quantification
+2026-12-13T01:35Z | websearch(deep) | "software architecture scalability microservices systematic mapping study empirical evidence" | 8 results; MSA quality-attribute SLRs
+2026-12-13T01:35Z | websearch(deep) | "secure coding practices systematic literature review secure software development lifecycle" | 8 results; NIST SSDF, SSDLC surveys
+2026-12-13T01:35Z | websearch(deep) | "code review effectiveness empirical study defect detection maintainability" | 8 results; McIntosh, Bacchelli, Kemerer
+
+-- Batch 2 --
+2026-12-13T01:35Z | websearch(deep) | "ISO/IEC 25010 software product quality model maintainability security characteristics" | 6 results; ISO 25010:2023 nine characteristics; scalability under flexibility
+2026-12-13T01:35Z | websearch(deep) | "Ousterhout A Philosophy of Software Design deep modules complexity software design principles" | 6 results; book page + chapter extracts
+2026-12-13T01:35Z | websearch(deep) | "test-driven development empirical evidence systematic review meta-analysis defect density" | 8 results; Rafique/Misic meta-analysis, Microsoft/IBM cases, family of experiments
+2026-12-13T01:35Z | websearch(deep) | "static analysis tools effectiveness false positives empirical study software vulnerabilities" | 8 results; SAST recall 11-66%, low inter-tool agreement
+
+-- Batch 3 --
+2026-12-13T01:35Z | websearch(deep) | "threat modeling systematic literature review STRIDE empirical evaluation" | 7 results; no causal evidence (multivocal LR 2026); Tuma SLR
+2026-12-13T01:35Z | websearch(deep) | "software supply chain security SBOM SLSA in-toto systematic review" | 7 results; SBOM barriers, in-toto/SLSA, NIST SP 800-204D
+2026-12-13T01:35Z | websearch(deep) | "continuous delivery DevOps performance empirical research Accelerate software delivery" | 7 results; DORA reports 2018-2024
+2026-12-13T01:35Z | websearch(deep) | "software architecture maintainability tactics modifiability empirical study Bass Clements Kazman" | 7 results; SEI modifiability tactics, ATAM, ISO 25002 microservice patterns
+
+-- Batch 4 --
+2026-12-13T01:35Z | websearch(deep) | "SWEBOK Guide to the Software Engineering Body of Knowledge V4.0 software quality knowledge areas" | 6 results; 18 KAs incl. new Architecture, Operations, Security
+2026-12-13T01:35Z | websearch(deep) | "CISA secure by design principles 2023 software manufacturers" | 5 results; 3 principles, secure-by-default
+2026-12-13T01:35Z | websearch(deep) | "OWASP Application Security Verification Standard ASVS requirements secure coding" | 5 results; ASVS 5.0.0 (May 2025), V15 secure coding/architecture
+2026-12-13T01:35Z | websearch(deep) | "empirical study developers secure coding barriers adoption survey software security practices" | 7 results; Assal & Chiasson, Fujii et al., knowledge/motivation, recognition-adoption gap
+
+-- Batch 5 --
+2026-12-13T01:35Z | websearch(deep) | "empirical study code readability identifiers naming cognitive complexity program comprehension" | 7 results; fNIRS studies, nesting experiment (275 subjects), naming studies
+2026-12-13T01:35Z | websearch(deep) | "self-admitted technical debt empirical study identification impact" | 7 results; SATD detection, SATD in code review, ML SATD
+2026-12-13T01:35Z | websearch(deep) | "domain-driven design bounded context empirical study microservices decomposition" | 7 results; DDD4M evidence-based investigation (TSE 2024)
+2026-12-13T01:35Z | websearch(deep) | "software documentation quality empirical study maintainability developer information needs" | 7 results; documentation quality mapping, developer perceptions
+
+-- Follow-up reads (webfetch) --
+(see to_read.txt status column)
