@@ -18,6 +18,7 @@ This setup was built with free-tier models. Credit where it is due:
 | --- | --- | --- |
 | **Google Gemini 4 Hydrogen (free)** | Early configuration experiments, Git/SSH setup, literature-review methodology | `376501c`, `opencode.jsonc`, local sessions "Git SSH key authentication setup" and "Literature review methodology analysis" |
 | **DeepSeek V4.1 Flash Free** (OpenCode) | `AGENTS.md`, reviewer, software-engineering research, V2 migration, documentarian, this README | `f10d305`, `dc3c6fb`, `a0d722e`, `7d03167` |
+| **Groq (free-tier)** | High-speed inference for select tasks | — |
 | **ChatGPT (free tier)** | General advising that is not agentic coding, outside OpenCode; no local transcript | — |
 
 Local session IDs are not durable outside this machine, so the commit history and files above are the citations that matter.
