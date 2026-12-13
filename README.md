@@ -18,7 +18,14 @@ This setup was built with free-tier models. Credit where it is due:
 | --- | --- | --- |
 | **Google Gemini 4 Hydrogen (free)** | Early configuration experiments, Git/SSH setup, literature-review methodology | `376501c`, `opencode.jsonc`, local sessions "Git SSH key authentication setup" and "Literature review methodology analysis" |
 | **DeepSeek V4.1 Flash Free** (OpenCode) | `AGENTS.md`, reviewer, software-engineering research, V2 migration, documentarian, this README | `f10d305`, `dc3c6fb`, `a0d722e`, `7d03167` |
-| **Groq (free-tier)** | High-speed inference for select tasks | — |
+## API documentation and limits
+
+| Provider | API Docs | Rate Limit Information |
+| --- | --- | --- |
+| **Google Gemini** | [AI Studio Docs](https://aistudio.google.com/docs/) | [AI Studio Rate Limits](https://aistudio.google.com/docs/rate-limits) (Per-project) |
+| **Groq** | [GroqDocs](https://console.groq.com/docs/) | [Groq Rate Limits](https://console.groq.com/docs/rate-limits) (Per-organization) |
+
+*Note: Free-tier rate limits are subject to change and are evaluated at the project or organization level. The exact limits for your specific account are always available in the respective provider's console settings. Validated as of December 13, 2026.*
 | **ChatGPT (free tier)** | General advising that is not agentic coding, outside OpenCode; no local transcript | — |
 
 Local session IDs are not durable outside this machine, so the commit history and files above are the citations that matter.
