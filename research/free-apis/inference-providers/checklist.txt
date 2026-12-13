@@ -1,0 +1,12 @@
+Criteria for inclusion:
+1. Free tier or permanent free access available.
+2. API accessibility (REST or SDK).
+3. Documentation for model names and limits.
+
+Focus areas:
+- Hugging Face Inference API (Free tier)
+- Google Gemini (Free tier)
+- Groq (Free tier)
+- Anthropic (Trial)
+- Mistral (Trial/Free)
+- OpenRouter (Free models)

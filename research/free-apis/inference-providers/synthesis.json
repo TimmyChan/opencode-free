@@ -1,0 +1,58 @@
+[
+  {
+    "provider": "Google Gemini API",
+    "status": "Active Free Tier",
+    "models": ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemma-4"],
+    "rate_limits": "Project-level; displayed in AI Studio. 200 RPM/50k TPM typical free tier.",
+    "card_required": false,
+    "data_terms": "Unpaid service content is used by Google to improve products; prohibited for use in EEA/UK/CH."
+  },
+  {
+    "provider": "Groq",
+    "status": "Free Plan",
+    "models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b", "whisper-large-v3"],
+    "rate_limits": "30 RPM/1k RPD/8k TPM. Organization-level.",
+    "card_required": false,
+    "data_terms": "Optional ZDR available; default logging up to 30 days."
+  },
+  {
+    "provider": "OpenRouter",
+    "status": "Free :free Models",
+    "models": ["Many (suffix :free)"],
+    "rate_limits": "20 RPM; 50 RPD base, 1000 RPD if $10+ lifetime credits purchased.",
+    "card_required": false,
+    "data_terms": "Depends on upstream; opt-outs available."
+  },
+  {
+    "provider": "Cloudflare Workers AI",
+    "status": "Free Allowance",
+    "models": ["gpt-oss-120b", "llama-3.3-70b", "whisper", "flux"],
+    "rate_limits": "10,000 Neurons/day",
+    "card_required": false,
+    "data_terms": "Standard Cloudflare terms."
+  },
+  {
+    "provider": "NVIDIA NIM",
+    "status": "Trial/Prototyping",
+    "models": ["nemotron-3.5", "deepseek-v4.1-flash"],
+    "rate_limits": "~40 RPM (Prototyping pool)",
+    "card_required": false,
+    "data_terms": "Prototyping only; not for production."
+  },
+  {
+    "provider": "OVHcloud AI Endpoints",
+    "status": "Free/Anonymous",
+    "models": ["olala-v1.0-mini", "qwen3-guard"],
+    "rate_limits": "2 RPM anonymous; 400 RPM with key",
+    "card_required": false,
+    "data_terms": "GDPR-compliant; hosted in EU."
+  },
+  {
+    "provider": "Z.ai (Zhipu AI)",
+    "status": "Free Flash models",
+    "models": ["glm-4.5-flash", "glm-4.7-flash"],
+    "rate_limits": "Flash tier limits",
+    "card_required": false,
+    "data_terms": "Standard enterprise usage."
+  }
+]

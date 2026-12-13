@@ -1,0 +1,13 @@
+- https://buttondown.com/quanqiugou/archive/free-ai-api-credits-roundup-official-docs-tracked/
+- https://llmperks.com/providers
+- https://dev.to/yangkai/free-ai-api-credits-for-builders-what-is-actually-free-right-now-4pk6
+- https://sentiogate.app/guides/free-llm-api-list-sentiogate
+- https://tracert.site/routes/llm-api-free-tiers
+- https://dev.to/alexcastle/12-free-llm-apis-with-zero-credit-card-2026-rate-limits-real-gotchas-4368
+- https://openrouter.ai/blog/tutorials/free-llm-apis-compared/
+- https://freellmapihub.com/
+- https://dev.to/alexcastle/12-free-llm-apis-with-zero-credit-card-2026-rate-limits-real-gotchas-4368
+- https://www.requesty.ai/blog/free-llm-apis
+- https://free-llm.com/
+- https://explainx.ai/blog/ritonchain-awesome-free-ai-apis-89-providers-claude-code-guide-december-2026
+- https://github.com/open-free-llm-api/awesome-freellm-apis

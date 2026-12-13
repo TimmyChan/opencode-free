@@ -1,0 +1,13 @@
+The landscape of free inference APIs has expanded significantly by December 2026. Beyond the initial four providers (Gemini, Groq, OpenRouter, Hugging Face), several high-quality alternatives now offer reliable "always-free" tiers or generous trial allowances:
+
+1. **Cloudflare Workers AI**: Offers a daily "Neurons" allowance (10,000/day) that is stable and well-integrated for serverless architectures.
+2. **NVIDIA NIM (build.nvidia.com)**: Excellent for benchmarking and prototyping new models with an OpenAI-compatible API, though strictly for evaluation use.
+3. **OVHcloud AI Endpoints**: A GDPR-friendly, EU-hosted provider with anonymous access options and reasonable rate limits, ideal for projects needing data sovereignty.
+4. **Z.ai (Zhipu AI)**: Provides high-performance Flash models (GLM series) with a clear free tier that remains distinct from trial-only models.
+
+### Key Insights for `opencode.jsonc` Setup:
+- **Architecture**: For production-grade free setups, prioritize Cloudflare (high availability) or OVH (data compliance).
+- **Evaluation**: Use NVIDIA NIM and OpenRouter for model discovery and benchmarking.
+- **Privacy**: Be aware that "free" often implies model training or data logging unless using Enterprise/Paid tiers or specific providers like OVH that emphasize EU compliance.
+
+These findings update the baseline for `opencode.jsonc` integration to prioritize resilience (Cloudflare) and privacy (OVH) alongside speed (Groq) and variety (OpenRouter/Gemini).

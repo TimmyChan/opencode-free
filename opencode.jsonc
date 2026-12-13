@@ -159,6 +159,56 @@
           }
         }
       }
+    },
+
+    "cloudflare": {
+      "models": {
+        "gpt-oss-120b": {
+          "name": "GPT OSS 120B (Workers AI)",
+          "limit": { "context": 131072 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
+        },
+        "llama-3.3-70b": {
+          "name": "Llama 3.3 70B (Workers AI)",
+          "limit": { "context": 131072 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
+        }
+      }
+    },
+
+    "nvidia": {
+      "models": {
+        "nemotron-3.5-lightning": {
+          "name": "Nemotron 3.5 Lightning (NIM)",
+          "limit": { "context": 1000000 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
+        },
+        "deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash (NIM)",
+          "limit": { "context": 131072 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
+        }
+      }
+    },
+
+    "ovh": {
+      "models": {
+        "olala-v1.0-mini": {
+          "name": "Olala v1.0 Mini (EU-hosted)",
+          "limit": { "context": 32768 },
+          "capabilities": { "tools": false, "input": ["text"], "output": ["text"] }
+        }
+      }
+    },
+
+    "zhipu": {
+      "models": {
+        "glm-4.5-flash": {
+          "name": "GLM-4.5-Flash (Z.ai)",
+          "limit": { "context": 131072 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
+        }
+      }
     }
   },
 
