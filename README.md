@@ -8,6 +8,14 @@ I remember being a broke graduate student, so I'll make sure my setup is as clos
 
 This repository is my global [OpenCode](https://opencode.ai/docs/) configuration: the instructions, agents, and research records I use every day. I keep it versioned so the setup is reproducible and the reasoning behind each agent is inspectable.
 
+Obviously, since this is a setup for agentic coding, this setup itself was created using agentic coding. 
+
+## Current Most Used Free Models
+- **opencode** deepseek-v4.1-flash-free
+- **github-copilot**	gpt-6-luna
+- **google**	gemini-3.1-flash-lite
+
+
 ## Quick Start
 
 1. Install OpenCode (if not already):
@@ -26,9 +34,9 @@ This repository is my global [OpenCode](https://opencode.ai/docs/) configuration
    ```bash
    opencode status
    ```
-5. Start a session and try a free model:
+5. Start a session and try a free model using the WebUI:
    ```bash
-   opencode chat gemma-4b
+   opencode pair
    ```
 
 The commands above use the free‑tier models listed in `opencode.jsonc`. Adjust the model name as desired.
@@ -52,28 +60,6 @@ Agent definitions live under `agents/`; runtime behavior is driven by `AGENTS.md
 - [`opencode-usage-report`](skills/opencode-usage-report/SKILL.md): Summarizes OpenCode token usage by provider/model and counts rate-limit/quota and connection-failure log messages. It writes `opencode_tokens_by_model.csv` and `opencode_log_event_counts.csv`.
 
   The bundled script requires `opencode` on `PATH`, a readable `~/.local/share/opencode/log/opencode.log`, and pandas. It reports log-message counts, not unique incidents or confirmed outages.
-
-## Model citations
-
-This setup was built with free-tier models. Credit where it is due:
-
-| Model | Contribution | Durable evidence |
-| --- | --- | --- |
-| **Google Gemini 4 Hydrogen (free)** | Early configuration experiments, Git/SSH setup, literature-review methodology | `376501c`, `opencode.jsonc`, local sessions "Git SSH key authentication setup" and "Literature review methodology analysis" |
-| **OpenRouter Free Models** | Added 7 new free models (Nemotron 3.5 Lightning, Gemma 4 variants, LFM3-1.7B) | `opencode.jsonc` |
-| **DeepSeek V4.1 Flash Free** (OpenCode) | `AGENTS.md`, reviewer, software-engineering research, V2 migration, documentarian, this README | `f10d305`, `dc3c6fb`, `a0d722e`, `7d03167` |
-## API documentation and limits
-
-| Provider | API Docs | Rate Limit Information |
-| --- | --- | --- |
-| **Google Gemini** | [AI Studio Docs](https://aistudio.google.com/docs/) | [AI Studio Rate Limits](https://aistudio.google.com/docs/rate-limits) (Per-project) |
-| **Groq** | [GroqDocs](https://console.groq.com/docs/) | [Groq Rate Limits](https://console.groq.com/docs/rate-limits) (Per-organization) |
-| **Cloudflare Workers AI / AI Gateway** | [Cloudflare AI Docs](https://developers.cloudflare.com/workers-ai/) | [Cloudflare Rate Limits](https://developers.cloudflare.com/workers-ai/platform/pricing-and-limits/) |
-
-*Note: Free-tier rate limits are subject to change and are evaluated at the project or organization level. The exact limits for your specific account are always available in the respective provider's console settings. Validated as of December 13, 2026.*
-| **ChatGPT (free tier)** | General advising that is not agentic coding, outside OpenCode; no local transcript | [OpenAI free tier docs](https://openai.com/pricing) |
-
-Local session IDs are not durable outside this machine, so the commit history and files above are the citations that matter.
 
 ## The literature-reviewer to documentarian pipeline
 
