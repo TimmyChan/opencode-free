@@ -2,14 +2,12 @@
   "$schema": "https://opencode.ai/config.json",
 
   // Default model
-  "model": "google/gemini-4-hydrogen",
-
-  "agents": {
-    "title": {
-      "model": "google/gemini-3.1-flash-lite"
-    }
-  },
-
+  "model": "github-copilot/auto",
+    "agents": {
+        "title": {
+        "model": "google/gemini-3.1-flash-lite"
+        }
+    },
   // Original permissions preserved
   "permissions": [
     {
@@ -19,220 +17,133 @@
     }
   ],
 
+
+  // Google model display names
   "providers": {
     "google": {
       "models": {
-        "gemini-4-hydrogen": {
-          "name": "Gemini 4 Hydrogen (Free)"
-        },
         "gemini-3.8-flash": {
-          "name": "Gemini 3.8 Flash (Free)"
+          "name": "(FREE) Gemini 3.8 Flash",
         },
         "gemini-3.6-flash": {
-          "name": "Gemini 3.6 Flash (Free)"
+          "name": "(FREE) Gemini 3.6 Flash",
         },
         "gemini-3.5-flash-lite": {
-          "name": "Gemini 3.5 Flash Lite (Free)"
+          "name": "(FREE) Gemini 3.5 Flash-Lite",
         },
         "gemini-3.1-flash-lite": {
-          "name": "Gemini 3.1 Flash Lite (Free)"
+          "name": "(FREE) Gemini 3.1 Flash-Lite",
         },
-        "gemini-3-flash-preview": {
-          "name": "Gemini 3 Flash Preview (Free)"
-        },
-        "gemini-2.5-flash-lite": {
-          "name": "Gemini 2.5 Flash Lite (Free)"
-        }
-      }
+      },
     },
 
-    "groq": {
+    "cloudflare-workers-ai": {
       "models": {
-        "openai/gpt-oss-120b": {
-          "name": "GPT OSS 120B (Free)"
+        "@cf/cloudflare/clairic-flash": {
+          "name": "(FREE) Clairic Flash",
         },
-        "openai/gpt-oss-20b": {
-          "name": "GPT OSS 20B (Free)"
+        "@cf/cloudflare/clef": {
+          "name": "(FREE) Clef",
         },
-        "openai/gpt-oss-safeguard-20b": {
-          "name": "GPT OSS Safeguard 20B (Free)"
+        "@cf/cloudflare/clef-2": {
+          "name": "(FREE) Clef 2",
         },
-        "qwen/qwen3.8-27b": {
-          "name": "Qwen 3.8 27B (Free)"
-        }
-      }
+        "@cf/cloudflare/clef-flash": {
+          "name": "(FREE) Clef Flash",
+        },
+        "@cf/cloudflare/clef-omni": {
+          "name": "(FREE) Clef Omni",
+        },
+        "@cf/google/gemma-4-26b-a4b-it": {
+          "name": "(FREE) Gemma 4 26B",
+        },
+        "@cf/aisingapore/gemma-sea-lion-v4-27b-it": {
+          "name": "(FREE) Gemma SEA-LION 27B",
+        },
+        "@cf/zai-org/glm-4.7-flash": {
+          "name": "(FREE) GLM 4.7 Flash",
+        },
+        "@cf/openai/gpt-oss-120b": {
+          "name": "(FREE) GPT OSS 120B",
+        },
+        "@cf/openai/gpt-oss-20b": {
+          "name": "(FREE) GPT OSS 20B",
+        },
+        "@cf/ibm-granite/granite-4.0-h-micro": {
+          "name": "(FREE) Granite 4 Micro",
+        },
+        "@cf/meta/llama-3.2-11b-vision-instruct": {
+          "name": "(FREE) Llama 3.2 11B Vision",
+        },
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+          "name": "(FREE) Llama 3.3 70B",
+        },
+        "@cf/meta/llama-4-scout-17b-16e-instruct": {
+          "name": "(FREE) Llama 4 Scout",
+        },
+        "@cf/meta/llama-guard-3-8b": {
+          "name": "(FREE) Llama Guard 3",
+        },
+        "@cf/mistralai/mistral-small-3.1-24b-instruct": {
+          "name": "(FREE) Mistral Small 3.1",
+        },
+        "@cf/daily-co/phonellm-mini-alpha-2": {
+          "name": "(FREE) PhoneLLM Mini",
+        },
+        "@cf/qwen/qwen2.5-coder-32b-instruct": {
+          "name": "(FREE) Qwen 2.5 Coder 32B",
+        },
+        "@cf/qwen/qwen3.8-27b": {
+          "name": "(FREE) Qwen 3.8 27B",
+        },
+      },
     },
-
+    
     "openrouter": {
-      "models": {
-        "flint-v1.1-free": {
-          "name": "Flint 1.1 (Free)",
-          "modelID": "recursive/flint-v1.1:free",
-          "limit": {
-            "context": 262144
-          },
-          "capabilities": {
-            "tools": true,
-            "input": ["text"],
-            "output": ["text"]
-          }
+        "models": {
+            "free": {
+            "name": "(FREE) OpenRouter Free Router",
+            },
+            "meta/muse-ember-1.1:free": {
+            "name": "(FREE) Muse Ember 1.1",
+            },
+            "nvidia/nemotron-3-ultra-550b-a55b:free": {
+            "name": "(FREE) Nemotron 3 Ultra",
+            },
+            "nvidia/nemotron-3.5-super-vl:free": {
+            "name": "(FREE) Nemotron 3.5 Super VL",
+            },
+            "scaledown/toolcall:free": {
+            "name": "(FREE) ScaleDown Toolcall",
+            },
+            "nvidia/nemotron-3.5-lightning:free": {
+            "name": "(FREE) Nemotron 3.5 Lightning",
+            },
+            "recursive/flint-v1.1:free": {
+            "name": "(FREE) Flint 1.1",
+            },
+            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+            "name": "(FREE) Nemotron 3 Nano Omni",
+            },
+            "liquid/lfm-3-1.7b:free": {
+            "name": "(FREE) LFM3 1.7B",
+            },
+            "z-ai/glm-5.3:free": {
+            "name": "(FREE) GLM 5.3",
+            },
+            "google/gemma-4-26b-a4b-it:free": {
+            "name": "(FREE) Gemma 4 26B A4B",
+            },
+            "google/gemma-4-31b-it:free": {
+            "name": "(FREE) Gemma 4 31B",
+            },
+            "~recursive/flint-latest:free": {
+            "name": "(FREE) Flint Latest",
+            },
+            "~z-ai/glm-latest:free": {
+            "name": "(FREE) GLM Latest",
+            },
         },
-
-        "muse-ember-1.1-free": {
-          "name": "Muse Ember 1.1 (Free)",
-          "modelID": "meta/muse-ember-1.1:free",
-          "limit": {
-            "context": 1048576,
-            "output": 524288
-          },
-          "capabilities": {
-            "tools": true,
-            "input": ["text"],
-            "output": ["text"]
-          }
         },
-
-        "nemotron-3-ultra-free": {
-          "name": "Nemotron 3 Ultra (Free)",
-          "modelID": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "limit": {
-            "context": 1000000,
-            "output": 65536
-          },
-          "capabilities": {
-            "tools": true,
-            "input": ["text"],
-            "output": ["text"]
-          }
-        },
-
-        "nemotron-3.5-lightning-free": {
-          "name": "Nemotron 3.5 Lightning (Free)",
-          "modelID": "nvidia/nemotron-3.5-lightning:free",
-          "limit": {
-            "context": 1000000,
-            "output": 65536
-          },
-          "capabilities": {
-            "tools": true,
-            "input": ["text"],
-            "output": ["text"]
-          }
-        },
-
-        "gemma-4-26b-a4b-free": {
-          "name": "Gemma 4 26B A4B (Free)",
-          "modelID": "google/gemma-4-26b-a4b-it:free",
-          "limit": {
-            "context": 262144
-          },
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"]
-          }
-        },
-
-        "gemma-4-31b-free": {
-          "name": "Gemma 4 31B (Free)",
-          "modelID": "google/gemma-4-31b-it:free",
-          "limit": {
-            "context": 262144
-          },
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"]
-          }
-        },
-
-        "lfm3-1.7b-free": {
-          "name": "LFM3-1.7B (Free)",
-          "modelID": "liquid/lfm-3-1.7b:free",
-          "limit": {
-            "context": 262144
-          },
-          "capabilities": {
-            "tools": true,
-            "input": ["text"],
-            "output": ["text"]
-          }
-        }
-      }
-    },
-
-    "cloudflare": {
-      "models": {
-        "gpt-oss-120b": {
-          "name": "GPT OSS 120B (Workers AI)",
-          "limit": { "context": 131072 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
-        },
-        "llama-3.3-70b": {
-          "name": "Llama 3.3 70B (Workers AI)",
-          "limit": { "context": 131072 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
-        }
-      }
-    },
-
-    "nvidia": {
-      "models": {
-        "nemotron-3.5-lightning": {
-          "name": "Nemotron 3.5 Lightning (NIM)",
-          "limit": { "context": 1000000 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
-        },
-        "deepseek-v4.1-flash": {
-          "name": "DeepSeek V4.1 Flash (NIM)",
-          "limit": { "context": 131072 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
-        }
-      }
-    },
-
-    "ovh": {
-      "models": {
-        "olala-v1.0-mini": {
-          "name": "Olala v1.0 Mini (EU-hosted)",
-          "limit": { "context": 32768 },
-          "capabilities": { "tools": false, "input": ["text"], "output": ["text"] }
-        }
-      }
-    },
-
-    "zhipu": {
-      "models": {
-        "glm-4.5-flash": {
-          "name": "GLM-4.5-Flash (Z.ai)",
-          "limit": { "context": 131072 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
-        }
-      }
-    }
   },
-
-  // Policies to restrict providers/models if desired
-  "policies": [
-    {
-      "action": "provider.use",
-      "resource": "openrouter",
-      "effect": "allow"
-    }
-  ],
-
-  // Original compaction settings preserved
-  "compaction": {
-    "auto": true,
-    "keep": {
-      "tokens": 8000
-    },
-    "buffer": 20000
-  },
-
-  // Original tool output settings preserved
-  "tool_output": {
-    "max_lines": 1000,
-    "max_bytes": 32768
-  }
 }
