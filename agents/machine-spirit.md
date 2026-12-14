@@ -23,13 +23,13 @@ permissions:
     effect: deny
   - action: shell
     resource: "*"
-    effect: deny
+    effect: allow
   - action: subagent
     resource: "*"
     effect: deny
   - action: skill
     resource: "*"
-    effect: deny
+    effect: allow
   - action: question
     resource: "*"
     effect: deny
