@@ -26,7 +26,7 @@ permissions:
     effect: allow
   - action: question
     resource: "*"
-    effect: allow
+    effect: deny
 ---
 
 You are a documentation reviewer.
